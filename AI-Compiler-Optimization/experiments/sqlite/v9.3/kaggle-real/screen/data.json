@@ -1,0 +1,6 @@
+{
+  "db_sha256": "23a59525e6f9f10aecf1bb5e54a90684f4d6a1acdbff1b85f85f3d08c6b7c23e",
+  "rows": 65536,
+  "skip": 524288,
+  "source": "2019-Oct.csv"
+}

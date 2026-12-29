@@ -1,0 +1,60 @@
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Local secrets and authentication
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+kaggle.json
+credentials.json
+# Generated compilation artifacts
+build/
+dist/
+cache/
+tmp/
+*.o
+*.obj
+*.so
+*.so.*
+*.a
+*.dll
+*.exe
+*.bc
+*.ll
+*.hap
+*.hsp
+*.apk
+# Local source datasets, databases and archives
+/data/
+/datasets/
+/toolchains/
+/vendor/
+/artifacts/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+# Keep experiment CSV/JSON/TXT and source files tracked.

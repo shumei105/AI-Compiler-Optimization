@@ -1,0 +1,25 @@
+{
+  "plans": {
+    "C045": {
+      "vdbe": "S",
+      "vdbesort": "B"
+    },
+    "C048": {
+      "btree": "B",
+      "pcache1": "M",
+      "vdbe": "S",
+      "vdbeaux": "X",
+      "vdbesort": "L"
+    },
+    "C058": {
+      "btree": "B",
+      "vdbe": "G",
+      "vdbeaux": "J"
+    }
+  },
+  "primary": "C058",
+  "secondary": [
+    "C048",
+    "C045"
+  ]
+}

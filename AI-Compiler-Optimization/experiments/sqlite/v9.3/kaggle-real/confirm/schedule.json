@@ -1,0 +1,12 @@
+{
+  "active": [
+    "C058",
+    "C048",
+    "C045"
+  ],
+  "block_size": 10,
+  "pinned_cpu": 0,
+  "rounds": 31,
+  "seed": 244,
+  "warmup": 1
+}

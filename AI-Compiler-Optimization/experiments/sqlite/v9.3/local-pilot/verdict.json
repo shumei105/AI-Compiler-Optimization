@@ -1,0 +1,53 @@
+{
+  "status": "INCONCLUSIVE",
+  "primary": "C022",
+  "primary_plan": {
+    "vdbe": "S",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "metrics": {
+    "plan": "C022",
+    "measurements": 21,
+    "median_ms": 369.29892,
+    "p95_ms": 408.35712,
+    "so_bytes": 1184576,
+    "score_pct": 2.01718,
+    "first_ms": 0.41744,
+    "index_ms": 4.4053,
+    "group_sort_ms": 107.23499,
+    "join_ms": 252.89495,
+    "paired_O2_pct": 2.6459,
+    "wins_O2": 12,
+    "median_vs_O2_pct": -0.5153,
+    "lo_O2": -3.6947,
+    "hi_O2": 4.2206,
+    "paired_O3_pct": -3.3658,
+    "wins_O3": 8,
+    "median_vs_O3_pct": -2.4482,
+    "lo_O3": -5.3859,
+    "hi_O3": 4.1391,
+    "paired_IR_O2_pct": 3.5543,
+    "wins_IR_O2": 12,
+    "median_vs_IR_O2_pct": -4.7357,
+    "lo_IR_O2": -1.8215,
+    "hi_IR_O2": 8.4089
+  },
+  "secondary_exploratory": [
+    "C055",
+    "C048"
+  ],
+  "screened": 100,
+  "refined": 10,
+  "confirmed": 3,
+  "hot": [
+    "vdbesort",
+    "btree",
+    "vdbe",
+    "pcache1",
+    "vdbeaux"
+  ],
+  "profile_samples": 541,
+  "failed": [],
+  "duplicate": []
+}

@@ -1,0 +1,23 @@
+{
+  "compiler": "Debian clang version 19.1.7 (3~deb12u1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /kaggle/working/deploy91/session_aqs70s2o/SQLite_LLVM_V9_1/llvm19/real\n",
+  "cpu": "model name\t: Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "flags": [
+    "-fPIC",
+    "-DNDEBUG",
+    "-DSQLITE_CORE=1",
+    "-DSQLITE_THREADSAFE=1",
+    "-DSQLITE_ENABLE_MATH_FUNCTIONS",
+    "-march=x86-64",
+    "-mtune=generic"
+  ],
+  "mode": "real",
+  "opt": "Debian LLVM version 19.1.7\n  Optimized build.\n  Default target: x86_64-pc-linux-gnu\n  Host CPU: broadwell\n",
+  "python_sqlite": "3.45.1",
+  "rows": 262144,
+  "seed": 42,
+  "source": "2019-Oct.csv",
+  "source_cache": "4140d879f7218600fea9ba0d2fa63bfa9a771edbc18850c99c12ad8a6a9c4faa",
+  "sqlite": "3.50.4",
+  "system": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "units": 101
+}

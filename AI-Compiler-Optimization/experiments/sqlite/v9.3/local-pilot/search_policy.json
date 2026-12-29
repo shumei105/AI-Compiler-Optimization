@@ -1,0 +1,147 @@
+{
+  "hot": [
+    "vdbesort",
+    "btree",
+    "vdbe",
+    "pcache1",
+    "vdbeaux"
+  ],
+  "overrides": {},
+  "reason": {
+    "btree": {
+      "branch_dense": false,
+      "loop_dense": true,
+      "memory_dense": false,
+      "samples": 92,
+      "templates": [
+        "base",
+        "J",
+        "M",
+        "B",
+        "L"
+      ]
+    },
+    "pcache1": {
+      "branch_dense": false,
+      "loop_dense": true,
+      "memory_dense": true,
+      "samples": 27,
+      "templates": [
+        "base",
+        "J",
+        "M",
+        "G",
+        "L"
+      ]
+    },
+    "vdbe": {
+      "branch_dense": true,
+      "loop_dense": false,
+      "memory_dense": true,
+      "samples": 78,
+      "templates": [
+        "base",
+        "J",
+        "M",
+        "G",
+        "S"
+      ]
+    },
+    "vdbeaux": {
+      "branch_dense": false,
+      "loop_dense": false,
+      "memory_dense": true,
+      "samples": 22,
+      "templates": [
+        "base",
+        "J",
+        "M",
+        "G",
+        "X"
+      ]
+    },
+    "vdbesort": {
+      "branch_dense": true,
+      "loop_dense": true,
+      "memory_dense": false,
+      "samples": 153,
+      "templates": [
+        "base",
+        "J",
+        "M",
+        "B",
+        "L"
+      ]
+    }
+  },
+  "sequences": {
+    "B": [
+      "pre",
+      [
+        "sroa",
+        "early-cse",
+        "jump-threading",
+        "simplifycfg"
+      ]
+    ],
+    "G": [
+      "post",
+      [
+        "gvn",
+        "dse",
+        "adce",
+        "simplifycfg"
+      ]
+    ],
+    "J": [
+      "post",
+      [
+        "jump-threading",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ],
+    "L": [
+      "post",
+      [
+        "loop-rotate",
+        "licm",
+        "loop-vectorize",
+        "slp-vectorizer",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ],
+    "M": [
+      "pre",
+      [
+        "mem2reg",
+        "sroa",
+        "early-cse",
+        "reassociate",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ],
+    "S": [
+      "post",
+      [
+        "sink",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ],
+    "X": [
+      "pre",
+      [
+        "sroa",
+        "early-cse",
+        "gvn",
+        "memcpyopt",
+        "dse",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+﻿experiment,plan_id,role,module,template,full_pipeline,source_dir
+SQLite V9.2 Kaggle,P01,primary,vdbe,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",experiments/sqlite/v9.2/kaggle-real
+SQLite V9.3 Kaggle,C058,primary,btree,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C058,primary,vdbe,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C058,primary,vdbeaux,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C048,exploratory,btree,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C048,exploratory,pcache1,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C048,exploratory,vdbe,S,"default<O2>,function(sink,instcombine,simplifycfg)",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C048,exploratory,vdbeaux,X,"function(sroa,early-cse,gvn,memcpyopt,dse,instcombine<max-iterations=16>,simplifycfg),default<O2>",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C048,exploratory,vdbesort,L,"default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C045,exploratory,vdbe,S,"default<O2>,function(sink,instcombine,simplifycfg)",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C045,exploratory,vdbesort,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 local pilot,C022,primary,vdbe,S,"default<O2>,function(sink,instcombine,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C022,primary,vdbeaux,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C022,primary,vdbesort,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C055,exploratory,btree,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C055,exploratory,vdbe,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C055,exploratory,vdbeaux,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C055,exploratory,vdbesort,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C048,exploratory,btree,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C048,exploratory,pcache1,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C048,exploratory,vdbe,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C048,exploratory,vdbeaux,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C048,exploratory,vdbesort,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",experiments/sqlite/v9.3/local-pilot

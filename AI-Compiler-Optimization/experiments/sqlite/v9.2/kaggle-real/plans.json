@@ -1,0 +1,106 @@
+{
+  "base": "default<O2>",
+  "candidates": {
+    "P01": {
+      "vdbe": "J"
+    },
+    "P02": {
+      "vdbe": "G"
+    },
+    "P03": {
+      "vdbe": "S"
+    },
+    "P04": {
+      "btree": "B"
+    },
+    "P05": {
+      "vdbesort": "L"
+    },
+    "P06": {
+      "vdbemem": "M"
+    },
+    "P07": {
+      "vdbeaux": "G"
+    },
+    "P08": {
+      "btree": "B",
+      "vdbe": "J"
+    },
+    "P09": {
+      "vdbe": "J",
+      "vdbemem": "M",
+      "vdbesort": "L"
+    },
+    "P10": {
+      "btree": "B",
+      "vdbe": "J",
+      "vdbeaux": "G",
+      "vdbemem": "M",
+      "vdbesort": "L"
+    }
+  },
+  "hot": [
+    "btree",
+    "vdbe",
+    "vdbeaux",
+    "vdbemem",
+    "vdbesort"
+  ],
+  "sequences": {
+    "B": [
+      "pre",
+      [
+        "sroa",
+        "early-cse",
+        "jump-threading",
+        "simplifycfg"
+      ]
+    ],
+    "G": [
+      "post",
+      [
+        "gvn",
+        "adce",
+        "simplifycfg"
+      ]
+    ],
+    "J": [
+      "post",
+      [
+        "jump-threading",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ],
+    "L": [
+      "post",
+      [
+        "loop-rotate",
+        "licm",
+        "loop-vectorize",
+        "slp-vectorizer",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ],
+    "M": [
+      "pre",
+      [
+        "mem2reg",
+        "sroa",
+        "early-cse",
+        "reassociate",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ],
+    "S": [
+      "post",
+      [
+        "sink",
+        "instcombine",
+        "simplifycfg"
+      ]
+    ]
+  }
+}

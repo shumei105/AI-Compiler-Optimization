@@ -1,0 +1,525 @@
+{
+  "C001": {
+    "btree": "J"
+  },
+  "C002": {
+    "vdbe": "G"
+  },
+  "C003": {
+    "pcache1": "M"
+  },
+  "C004": {
+    "btree": "B"
+  },
+  "C005": {
+    "vdbesort": "J"
+  },
+  "C006": {
+    "vdbe": "S"
+  },
+  "C007": {
+    "vdbesort": "L"
+  },
+  "C008": {
+    "vdbe": "J"
+  },
+  "C009": {
+    "vdbe": "M"
+  },
+  "C010": {
+    "vdbeaux": "J"
+  },
+  "C011": {
+    "vdbeaux": "G"
+  },
+  "C012": {
+    "vdbesort": "B"
+  },
+  "C013": {
+    "vdbe": "J",
+    "vdbeaux": "J"
+  },
+  "C014": {
+    "btree": "J",
+    "vdbe": "M",
+    "vdbesort": "L"
+  },
+  "C015": {
+    "btree": "J",
+    "vdbe": "M",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C016": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C017": {
+    "pcache1": "M",
+    "vdbeaux": "G"
+  },
+  "C018": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "J"
+  },
+  "C019": {
+    "btree": "B",
+    "vdbe": "J",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C020": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "S",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C021": {
+    "vdbe": "M",
+    "vdbeaux": "J"
+  },
+  "C022": {
+    "vdbe": "S",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C023": {
+    "btree": "J",
+    "vdbe": "S",
+    "vdbeaux": "G",
+    "vdbesort": "B"
+  },
+  "C024": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C025": {
+    "pcache1": "M",
+    "vdbe": "S"
+  },
+  "C026": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "S"
+  },
+  "C027": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "J"
+  },
+  "C028": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C029": {
+    "btree": "J",
+    "vdbeaux": "J"
+  },
+  "C030": {
+    "btree": "B",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C031": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbesort": "L"
+  },
+  "C032": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "S",
+    "vdbeaux": "G",
+    "vdbesort": "B"
+  },
+  "C033": {
+    "vdbe": "M",
+    "vdbesort": "J"
+  },
+  "C034": {
+    "btree": "J",
+    "vdbe": "J",
+    "vdbesort": "B"
+  },
+  "C035": {
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C036": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "J",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C037": {
+    "vdbeaux": "G",
+    "vdbesort": "B"
+  },
+  "C038": {
+    "btree": "J",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C039": {
+    "btree": "J",
+    "vdbe": "J",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C040": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "J",
+    "vdbesort": "J"
+  },
+  "C041": {
+    "btree": "J",
+    "vdbesort": "L"
+  },
+  "C042": {
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbesort": "J"
+  },
+  "C043": {
+    "btree": "J",
+    "vdbe": "G",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C044": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C045": {
+    "btree": "J",
+    "vdbesort": "J"
+  },
+  "C046": {
+    "btree": "J",
+    "vdbe": "S",
+    "vdbeaux": "G"
+  },
+  "C047": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "J",
+    "vdbeaux": "J"
+  },
+  "C048": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C049": {
+    "vdbe": "S",
+    "vdbeaux": "G"
+  },
+  "C050": {
+    "vdbe": "S",
+    "vdbeaux": "J",
+    "vdbesort": "J"
+  },
+  "C051": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C052": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C053": {
+    "vdbe": "M",
+    "vdbesort": "B"
+  },
+  "C054": {
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C055": {
+    "btree": "J",
+    "vdbe": "G",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C056": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C057": {
+    "vdbe": "S",
+    "vdbesort": "J"
+  },
+  "C058": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "J"
+  },
+  "C059": {
+    "btree": "J",
+    "vdbe": "J",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C060": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C061": {
+    "btree": "B",
+    "vdbe": "G"
+  },
+  "C062": {
+    "btree": "B",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C063": {
+    "pcache1": "M",
+    "vdbe": "J",
+    "vdbeaux": "J",
+    "vdbesort": "J"
+  },
+  "C064": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "S",
+    "vdbeaux": "J",
+    "vdbesort": "L"
+  },
+  "C065": {
+    "vdbe": "M",
+    "vdbesort": "L"
+  },
+  "C066": {
+    "btree": "B",
+    "vdbe": "S",
+    "vdbeaux": "G"
+  },
+  "C067": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C068": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C069": {
+    "vdbeaux": "J",
+    "vdbesort": "J"
+  },
+  "C070": {
+    "btree": "B",
+    "vdbe": "M",
+    "vdbesort": "B"
+  },
+  "C071": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbesort": "B"
+  },
+  "C072": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C073": {
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C074": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbesort": "B"
+  },
+  "C075": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C076": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "J",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C077": {
+    "btree": "J",
+    "vdbe": "J"
+  },
+  "C078": {
+    "btree": "J",
+    "vdbe": "M",
+    "vdbesort": "B"
+  },
+  "C079": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbesort": "B"
+  },
+  "C080": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "S",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C081": {
+    "pcache1": "M",
+    "vdbeaux": "J"
+  },
+  "C082": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbeaux": "G"
+  },
+  "C083": {
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C084": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "J",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C085": {
+    "pcache1": "M",
+    "vdbe": "G"
+  },
+  "C086": {
+    "pcache1": "M",
+    "vdbe": "S",
+    "vdbesort": "B"
+  },
+  "C087": {
+    "btree": "J",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "C088": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "B"
+  },
+  "C089": {
+    "btree": "B",
+    "vdbe": "S"
+  },
+  "C090": {
+    "btree": "B",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C091": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbesort": "B"
+  },
+  "C092": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "G",
+    "vdbesort": "B"
+  },
+  "C093": {
+    "btree": "B",
+    "vdbeaux": "J"
+  },
+  "C094": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "S"
+  },
+  "C095": {
+    "btree": "B",
+    "vdbe": "J",
+    "vdbeaux": "G",
+    "vdbesort": "B"
+  },
+  "C096": {
+    "btree": "B",
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "G",
+    "vdbesort": "L"
+  },
+  "C097": {
+    "pcache1": "M",
+    "vdbesort": "L"
+  },
+  "C098": {
+    "pcache1": "M",
+    "vdbe": "J",
+    "vdbesort": "B"
+  },
+  "C099": {
+    "pcache1": "M",
+    "vdbe": "M",
+    "vdbeaux": "J",
+    "vdbesort": "B"
+  },
+  "C100": {
+    "btree": "J",
+    "pcache1": "M",
+    "vdbe": "G",
+    "vdbeaux": "G",
+    "vdbesort": "J"
+  },
+  "IR_O2": {},
+  "O2": {},
+  "O3": {}
+}

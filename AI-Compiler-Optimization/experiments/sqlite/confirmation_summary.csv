@@ -1,0 +1,17 @@
+﻿experiment,plan_id,role,measurements,median_ms,p95_ms,so_bytes,median_reduction_vs_O2_pct,paired_reduction_vs_O2_pct_V93_only,paired_CI95_lo_vs_O2_pct,paired_CI95_hi_vs_O2_pct,correctness_status,experiment_verdict,source_dir
+SQLite V9.2 Kaggle,O2,baseline,21,767.09273,868.46409,1184584,0.0,,0,0,QUERY_OK_confirm,INCONCLUSIVE,experiments/sqlite/v9.2/kaggle-real
+SQLite V9.2 Kaggle,O3,baseline,21,777.52712,865.76539,1221144,-1.3603,,-4.0682,2.6055,QUERY_OK_confirm,INCONCLUSIVE,experiments/sqlite/v9.2/kaggle-real
+SQLite V9.2 Kaggle,P01,primary,21,779.67081,824.55266,1184592,-1.6397,,-3.264,2.1277,QUERY_OK_confirm,INCONCLUSIVE,experiments/sqlite/v9.2/kaggle-real
+SQLite V9.2 Kaggle,IR_O2,baseline,21,784.0629,867.76562,1184592,-2.2123,,-3.8789,2.3287,QUERY_OK_confirm,INCONCLUSIVE,experiments/sqlite/v9.2/kaggle-real
+SQLite V9.3 Kaggle,C048,exploratory,31,408.75131,455.40453,1184672,2.3499,1.1867,-1.6138,3.0435,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,IR_O2,baseline,31,411.53016,436.7831,1184592,1.6861,1.5284,0.1665,2.7307,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C045,exploratory,31,410.18005,438.28506,1184592,2.0086,2.1973,0.2129,3.5528,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,C058,primary,31,417.3831,440.86142,1184672,0.2878,0.5159,-0.5912,2.6098,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,O2,baseline,31,418.58789,449.79694,1184584,0.0,0.0,0.0,0.0,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 Kaggle,O3,baseline,31,423.5883,462.66694,1221144,-1.1946,-1.6729,-2.9262,0.7324,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/kaggle-real
+SQLite V9.3 local pilot,C048,exploratory,21,364.22792,459.92838,1184656,0.8649,5.3093,-6.3731,8.806,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,O3,baseline,21,360.47368,425.88119,1221144,1.8868,3.633,-0.8379,9.0465,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C022,primary,21,369.29892,408.35712,1184576,-0.5153,2.6459,-3.6947,4.2206,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,C055,exploratory,21,368.92122,496.30181,1184576,-0.4125,3.9823,-0.5527,6.1812,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,IR_O2,baseline,21,352.60097,495.43381,1184576,4.0296,-0.332,-7.341,4.4233,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/local-pilot
+SQLite V9.3 local pilot,O2,baseline,21,367.40578,492.18644,1184584,0.0,0.0,0.0,0.0,PASS_confirm,INCONCLUSIVE,experiments/sqlite/v9.3/local-pilot

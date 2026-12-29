@@ -1,0 +1,13 @@
+﻿unit,sequence,pipeline,seconds,object_sha256,error,changed_vs_IR_O2
+btree,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",14.108,593493005062107ed002b5eea50667548b6cfabb449c7c0411b1ecec741c2504,,1
+btree,base,default<O2>,15.355,35bb6b62616270fe4e016d09827b428a2b1aee3b623fd4cf53ad8d0ad24d5825,,0
+vdbe,G,"default<O2>,function(gvn,adce,simplifycfg)",5.053,d3ec2ae8e6ca37abe86cbb1471eb53e5ed47418b89626a676979978765fdea4c,,1
+vdbe,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",5.151,e65943dce207126b3ed0e71b0b17d952adc72a8e53603a234b0ac0df5b38d168,,1
+vdbe,S,"default<O2>,function(sink,instcombine,simplifycfg)",5.187,6c5e7ac97850aea6697a03c330f72391684473cb2447648d2ec1fba31c4389c7,,1
+vdbe,base,default<O2>,5.31,0531f6efa9ba08821999304cafb3457320c017c8ccfabc84eb1bc8979f10fa29,,0
+vdbeaux,G,"default<O2>,function(gvn,adce,simplifycfg)",3.81,4b10506eceb10be04171f2a2783fc41b78e13301031d9896e85d843e83300ddd,,1
+vdbeaux,base,default<O2>,3.716,b08c5f466d83996d27fbca9b7cf58c97e23046586a4ba8cff83cbaccc265acdb,,0
+vdbemem,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",0.74,b40ed403c63e5f4df29ba8aa0672b2aa093efb1d4260075647d1c0f9ec5840d3,,1
+vdbemem,base,default<O2>,0.776,8444095ffc22d2dcc99a10e8d46460e6e3298ae2aa23195a3a1003a165e3e614,,0
+vdbesort,L,"default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)",1.671,1d5e7c431491dfa3645d7b7941eb526889168106d158fc644acb457ad1e0c45e,,1
+vdbesort,base,default<O2>,1.613,8a1a15c598da24f5956525dcd5be8c4a5f31bf4f27e9d6619519614ae978b712,,0

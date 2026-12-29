@@ -1,0 +1,14 @@
+﻿unit,function,samples,share_pct,first,index,group_sort,join
+vdbesort,*,153,28.281,0,0,94,59
+outside_or_unresolved,*,129,23.845,0,2,23,104
+btree,*,92,17.006,0,2,7,83
+vdbe,*,78,14.418,0,0,32,46
+pcache1,*,27,4.991,0,0,1,26
+vdbeaux,*,22,4.067,0,0,7,15
+util,*,19,3.512,0,0,0,19
+vdbemem,*,10,1.848,0,0,4,6
+func,*,6,1.109,0,0,5,1
+pcache,*,2,0.37,0,0,0,2
+malloc,*,1,0.185,0,0,1,0
+pager,*,1,0.185,0,0,0,1
+os_unix,*,1,0.185,0,0,0,1

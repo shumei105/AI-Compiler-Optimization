@@ -1,0 +1,50 @@
+{
+  "cache_sha": "4140d879f7218600fea9ba0d2fa63bfa9a771edbc18850c99c12ad8a6a9c4faa",
+  "clang": "Debian clang version 19.1.7 (3~deb12u1)",
+  "cpu": "model name\t: AMD EPYC 7B12",
+  "final": "2019-Oct.csv",
+  "flags": [
+    "-fPIC",
+    "-DNDEBUG",
+    "-DSQLITE_CORE=1",
+    "-DSQLITE_THREADSAFE=1",
+    "-DSQLITE_ENABLE_MATH_FUNCTIONS",
+    "-march=x86-64",
+    "-mtune=generic"
+  ],
+  "frontend": [
+    "-O2",
+    "-Xclang",
+    "-disable-llvm-passes",
+    "-emit-llvm",
+    "-c"
+  ],
+  "keep": [
+    10,
+    3
+  ],
+  "mode": "real",
+  "offsets": [
+    524288,
+    589824,
+    720896
+  ],
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "profile_repeats": 8,
+  "profile_rows": 262144,
+  "requested": 100,
+  "rounds": [
+    5,
+    15,
+    31
+  ],
+  "rows": [
+    65536,
+    131072,
+    262144
+  ],
+  "seed": 42,
+  "source": "2019-Oct.csv",
+  "sqlite": "3.50.4",
+  "version": "V9.3"
+}

@@ -1,0 +1,34 @@
+﻿unit,template,pipeline,seconds,object_sha,used,error
+vdbesort,base,default<O2>,0.838,8a1a15c598da24f5956525dcd5be8c4a5f31bf4f27e9d6619519614ae978b712,True,
+vdbesort,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",0.974,f9d03d868dc2d535385da115632aa0acba50896a950e863d4d9025ca79e6f597,True,
+vdbesort,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",0.047,,False,"/workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/llvm19/bin/opt -verify-each '-passes=function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>' /workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/ir_cache/vdbesort.bc -o /workspace/scratch/c3854520516d/local93/deploy91/session_gj4aqbaj/CB93_amobct15/tmpnyhzmidu
+LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations
+"
+vdbesort,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",0.926,ad540a354bb8c06cde366641c7122dfa709d803a5a60a90cfcda68bd0f98d8d5,True,
+vdbesort,L,"default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)",0.988,1d5e7c431491dfa3645d7b7941eb526889168106d158fc644acb457ad1e0c45e,True,
+btree,base,default<O2>,9.972,35bb6b62616270fe4e016d09827b428a2b1aee3b623fd4cf53ad8d0ad24d5825,True,
+btree,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",10.179,c16b10c459cc106c1c066788a4afb719777422b9d4b0e212e526227530d61529,True,
+btree,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",0.048,,False,"/workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/llvm19/bin/opt -verify-each '-passes=function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>' /workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/ir_cache/btree.bc -o /workspace/scratch/c3854520516d/local93/deploy91/session_gj4aqbaj/CB93_amobct15/tmp73eo9usy/ou
+LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations
+"
+btree,B,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",9.792,593493005062107ed002b5eea50667548b6cfabb449c7c0411b1ecec741c2504,True,
+btree,L,"default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)",10.24,c16b10c459cc106c1c066788a4afb719777422b9d4b0e212e526227530d61529,False,
+vdbe,base,default<O2>,2.711,0531f6efa9ba08821999304cafb3457320c017c8ccfabc84eb1bc8979f10fa29,True,
+vdbe,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",2.98,e65943dce207126b3ed0e71b0b17d952adc72a8e53603a234b0ac0df5b38d168,True,
+vdbe,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",2.952,24aa74a03f5468f585eef4decca080f02bf6ab78deef3c4f32f7b6d5fc30a255,True,
+vdbe,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",3.022,d3ec2ae8e6ca37abe86cbb1471eb53e5ed47418b89626a676979978765fdea4c,True,
+vdbe,S,"default<O2>,function(sink,instcombine,simplifycfg)",2.976,6c5e7ac97850aea6697a03c330f72391684473cb2447648d2ec1fba31c4389c7,True,
+pcache1,base,default<O2>,0.208,a2cc3c9f1781630924517329e886db40e4986bf3987d4b028736a4e010906bb0,True,
+pcache1,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",0.263,a2cc3c9f1781630924517329e886db40e4986bf3987d4b028736a4e010906bb0,False,
+pcache1,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",0.254,68931fb981a55beef6ca8e5e3dd46688f1e9d13bf1c76c5e4eaf652d9ae08baa,True,
+pcache1,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",0.27,a2cc3c9f1781630924517329e886db40e4986bf3987d4b028736a4e010906bb0,False,
+pcache1,L,"default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)",0.218,a2cc3c9f1781630924517329e886db40e4986bf3987d4b028736a4e010906bb0,False,
+vdbeaux,base,default<O2>,2.597,b08c5f466d83996d27fbca9b7cf58c97e23046586a4ba8cff83cbaccc265acdb,True,
+vdbeaux,J,"default<O2>,function(jump-threading,instcombine,simplifycfg)",2.459,da162528b3f748bf25c5fb54403142523bca14ca9dcd7e8938c40d1352762c46,True,
+vdbeaux,M,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",0.079,,False,"/workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/llvm19/bin/opt -verify-each '-passes=function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>' /workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/ir_cache/vdbeaux.bc -o /workspace/scratch/c3854520516d/local93/deploy91/session_gj4aqbaj/CB93_amobct15/tmpkqfsk7u0/
+LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations
+"
+vdbeaux,G,"default<O2>,function(gvn,dse,adce,simplifycfg)",2.571,4b10506eceb10be04171f2a2783fc41b78e13301031d9896e85d843e83300ddd,True,
+vdbeaux,X,"function(sroa,early-cse,gvn,memcpyopt,dse,instcombine,simplifycfg),default<O2>",0.096,,False,"/workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/llvm19/bin/opt -verify-each '-passes=function(sroa,early-cse,gvn,memcpyopt,dse,instcombine,simplifycfg),default<O2>' /workspace/scratch/c3854520516d/local93/deploy91/session_url6bomp/SQLite_LLVM_V9_1/ir_cache/vdbeaux.bc -o /workspace/scratch/c3854520516d/local93/deploy91/session_gj4aqbaj/CB93_amobct15/tmpk4bl2875/ou
+LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations
+"

@@ -1,0 +1,11 @@
+{
+  "attributed": 2445,
+  "samples": 3437,
+  "selected": [
+    "vdbesort",
+    "btree",
+    "vdbe",
+    "pcache1",
+    "vdbeaux"
+  ]
+}
