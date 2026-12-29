@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "measurements": 128,
+  "completed_rounds": 32,
+  "original_complete_rounds": 17,
+  "original_partial_excluded": 3,
+  "note": "Resumed session(s). All successful full rounds retained. Interrupted attempts are separate."
+}

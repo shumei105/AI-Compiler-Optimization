@@ -1,0 +1,68 @@
+{
+  "baselines": {
+    "O2": "clang -O2",
+    "O3": "clang -O3"
+  },
+  "other_96_units": "reuse O2",
+  "requested": {
+    "C045": {
+      "btree": "default<O2>",
+      "pcache1": "default<O2>",
+      "vdbe": "default<O2>,function(sink,instcombine,simplifycfg)",
+      "vdbeaux": "default<O2>",
+      "vdbesort": "function(sroa,early-cse,jump-threading,simplifycfg),default<O2>"
+    },
+    "C048": {
+      "btree": "function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",
+      "pcache1": "function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",
+      "vdbe": "default<O2>,function(sink,instcombine,simplifycfg)",
+      "vdbeaux": "function(sroa,early-cse,gvn,memcpyopt,dse,instcombine<max-iterations=16>,simplifycfg),default<O2>",
+      "vdbesort": "default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)"
+    }
+  },
+  "actual_steps": {
+    "default<O2>": [
+      [
+        "default<O2>",
+        []
+      ]
+    ],
+    "default<O2>,function(sink,instcombine,simplifycfg)": [
+      [
+        "default<O2>,function(sink,instcombine,simplifycfg)",
+        []
+      ]
+    ],
+    "function(sroa,early-cse,jump-threading,simplifycfg),default<O2>": [
+      [
+        "function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",
+        []
+      ]
+    ],
+    "function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>": [
+      [
+        "function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",
+        []
+      ]
+    ],
+    "function(sroa,early-cse,gvn,memcpyopt,dse,instcombine<max-iterations=16>,simplifycfg),default<O2>": [
+      [
+        "function(sroa,early-cse,gvn,memcpyopt,dse,instcombine,simplifycfg)",
+        [
+          "-instcombine-max-iterations=16"
+        ]
+      ],
+      [
+        "default<O2>",
+        []
+      ]
+    ],
+    "default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)": [
+      [
+        "default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)",
+        []
+      ]
+    ]
+  },
+  "C048_mode": "split16"
+}

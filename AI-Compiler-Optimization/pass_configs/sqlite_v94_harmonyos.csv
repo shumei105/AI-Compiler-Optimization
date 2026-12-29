@@ -1,0 +1,12 @@
+plan,variant,unit,step,extra_flags,passes,object_changed_vs_O2
+C045,original,btree,1,,default<O2>,0
+C045,original,pcache1,1,,default<O2>,0
+C045,original,vdbe,1,,"default<O2>,function(sink,instcombine,simplifycfg)",1
+C045,original,vdbeaux,1,,default<O2>,1
+C045,original,vdbesort,1,,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",1
+C048,split16,btree,1,,"function(sroa,early-cse,jump-threading,simplifycfg),default<O2>",1
+C048,split16,pcache1,1,,"function(mem2reg,sroa,early-cse,reassociate,instcombine,simplifycfg),default<O2>",1
+C048,split16,vdbe,1,,"default<O2>,function(sink,instcombine,simplifycfg)",1
+C048,split16,vdbeaux,1,-instcombine-max-iterations=16,"function(sroa,early-cse,gvn,memcpyopt,dse,instcombine,simplifycfg)",1
+C048,split16,vdbeaux,2,,default<O2>,1
+C048,split16,vdbesort,1,,"default<O2>,function(loop-mssa(loop-rotate)),function(loop-mssa(licm)),function(loop-vectorize,slp-vectorizer,instcombine,simplifycfg)",0

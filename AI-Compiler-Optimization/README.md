@@ -14,7 +14,13 @@ AI 辅助 LLVM 编译优化实验记录 | AI-Guided LLVM Pass Optimization
 
 V9.3 的候选生成是基于热点和 IR 特征的启发式规则搜索，**不是已训练的机器学习模型或实测 LLM 自主选 Pass**。它为后续 AI 搜索提供数据与基准。200 项清单是候选资源，不表示 V9.3 的所有组合均使用全部 200 项。
 
-## 当前实验结果
+## SQLite V9.4 · HarmonyOS 真机
+
+在 Mate 60 Pro 上对相同的 262,144 条事件执行 32 轮配对测试，四种方案全部通过正确性校验。**O3 的总耗时中位数为 395.209 ms**，比 O2 的 408.305 ms 降低 3.21%，动态库增大 5.60%。虚拟机与排序优化（C045）和五模块联合优化（C048，split16）分别为 409.816 ms 和 407.823 ms。两组相对 O2 的配对降幅参考区间都跨零，未观察到稳定提速。
+
+[真机报告与逐模块 Pass](experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/README.md) · [32 轮原始计时](experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/raw.csv) · [实际执行的 Pass 参数](pass_configs/sqlite_v94_harmonyos.csv)
+
+## SQLite V9.2 与 V9.3 · x86-64
 
 SQLite 3.50.4 / LLVM 19.1.7 / x86-64；V9.3 按 65,536 → 131,072 → 262,144 行进行三阶段测试。V9.2 与 V9.3 的数据切片、机器和编译方案不同，不能直接用绝对耗时比较版本收益。
 
@@ -41,7 +47,7 @@ V9.3 Kaggle 有两个探索候选中位耗时分别为 408.751 ms 和 410.180 ms
 - [复现与环境说明](docs/REPRODUCE.md)
 - [来源与 SHA-256](docs/source_manifest.csv)
 
-历史 ColdBench 和 HarmonyOS 目录暂保留说明文件，待逐批归档，当前不代表已上传对应代码和数据。
+[HarmonyOS 实验索引](harmonyos/README.md) 已收录 SQLite V9.4 真机结果。历史 ColdBench 测试仍待单独归档。
 
 ## 数据与代码管理
 

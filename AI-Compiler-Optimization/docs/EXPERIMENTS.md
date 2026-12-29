@@ -1,6 +1,12 @@
-# 实验记录与第一批归档
+# 实验记录
 
-## 真实运行与开发试跑
+## SQLite V9.4 真机复测（2026-12-29）
+
+用 V9.3 Kaggle 确认阶段的同一数据库和四条 SQL，在 Mate 60 Pro 上复测两个探索候选。32 轮中 O3 取得 24 次第一。相对 O2，O3 的配对降幅中位数为 +3.210%，虚拟机与排序优化为 −0.631%，五模块联合优化为 −0.377%。本轮未单测 IR_O2。五模块方案在 LLVM 15 上将虚拟机辅助模块的优化拆成两次 opt 调用。
+
+[真机报告](../experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/README.md) · [统计与区间](../experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/summary.csv) · [逐模块 Pass](../pass_configs/sqlite_v94_harmonyos.csv)
+
+## V9.2 与 V9.3 真实运行及开发试跑
 
 | 目录 | 来源 | 测试环境 | 定位 |
 | --- | --- | --- | --- |

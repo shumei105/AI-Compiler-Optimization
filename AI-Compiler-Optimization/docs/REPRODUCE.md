@@ -1,5 +1,15 @@
 # 复现说明
 
+## SQLite V9.4 真机结果复核
+
+在仓库根目录用 Python 3.10 或更新版本执行以下命令。
+
+```shell
+python AI-Compiler-Optimization/experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/verify.py
+```
+
+[复核脚本](../experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/verify.py) 使用已归档的 CSV 和 JSON 核对 32 轮顺序、128 条计时、配对区间与目标文件差异。详见[真机测量条件](../experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/README.md)。跨版本汇总表保留原字段名，带有 `V93_only` 的列仅记录 V9.3。V9.4 的配对降幅和胜出轮数见[本次汇总](../experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/summary.csv)。
+
 ## SQLite V9.3
 
 1. 在 Kaggle 创建 CPU Notebook 并导入 notebooks/sqlite/SQLite_V9_3_Hotspot_Search.ipynb。

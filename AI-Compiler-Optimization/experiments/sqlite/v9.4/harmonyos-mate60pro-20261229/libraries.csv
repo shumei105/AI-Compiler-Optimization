@@ -1,0 +1,5 @@
+plan,variant,library,bytes,text_bytes,sha256,same_objects_as,changed_objects_vs_O2
+O2,original,libsql94_o2.so,811456,693604,c57808b65878e2b5f949d502ecfc6e10c1af8a4cb4db327e7411fec95b59cd3e,,0
+O3,original,libsql94_o3.so,856928,739184,a14562193b10ab0417b903bcb5f06a34622635d5f36b31e6343d0d8a3ea8379e,,66
+C045,original,libsql94_c045.so,811736,693536,b39def1a670d5dc7858676ff472870490887fee0cd3cdc011594f015d49a73dc,,3
+C048,split16,libsql94_c048.so,811848,693648,575ea8872edc5aa0c509c8bf8a96185b10efeb743d8ca1711293f9c00fc3cf72,,4
