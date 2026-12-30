@@ -1,0 +1,882 @@
+{
+  "tag": "d9a89f8da80c",
+  "bundle": "com.example.sqlitebench94",
+  "target": [
+    "--target=aarch64-linux-ohos"
+  ],
+  "versions": {
+    "clang.exe": "OHOS (dev) clang version 15.0.4 (llvm-project a359c65afa45153835502e07f65d5e89d8b6ea1b)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\n",
+    "opt.exe": "LLVM (http://llvm.org/):\n  LLVM version 15.0.4\n  Optimized build.\n  Default target: x86_64-w64-windows-gnu\n  Host CPU: tigerlake\n",
+    "llvm-readelf.exe": "LLVM (http://llvm.org/):\n  LLVM version 15.0.4\n  Optimized build.\n  Default target: x86_64-w64-windows-gnu\n  Host CPU: tigerlake\n"
+  },
+  "sqlite": "3.50.4",
+  "flags": [
+    "-fPIC",
+    "-DNDEBUG",
+    "-DSQLITE_CORE=1",
+    "-DSQLITE_THREADSAFE=1",
+    "-DSQLITE_ENABLE_MATH_FUNCTIONS"
+  ],
+  "source": [
+    "alter",
+    "analyze",
+    "attach",
+    "auth",
+    "backup",
+    "bitvec",
+    "btmutex",
+    "btree",
+    "build",
+    "callback",
+    "complete",
+    "ctime",
+    "date",
+    "dbpage",
+    "dbstat",
+    "delete",
+    "expr",
+    "fault",
+    "fkey",
+    "fts3",
+    "fts3_aux",
+    "fts3_expr",
+    "fts3_hash",
+    "fts3_icu",
+    "fts3_porter",
+    "fts3_snippet",
+    "fts3_tokenizer",
+    "fts3_tokenizer1",
+    "fts3_tokenize_vtab",
+    "fts3_unicode",
+    "fts3_unicode2",
+    "fts3_write",
+    "fts5",
+    "func",
+    "global",
+    "hash",
+    "icu",
+    "insert",
+    "json",
+    "legacy",
+    "loadext",
+    "main",
+    "malloc",
+    "mem0",
+    "mem1",
+    "mem2",
+    "mem3",
+    "mem5",
+    "memdb",
+    "memjournal",
+    "mutex",
+    "mutex_noop",
+    "mutex_unix",
+    "mutex_w32",
+    "notify",
+    "opcodes",
+    "os",
+    "os_kv",
+    "os_unix",
+    "os_win",
+    "pager",
+    "parse",
+    "pcache",
+    "pcache1",
+    "pragma",
+    "prepare",
+    "printf",
+    "random",
+    "resolve",
+    "rowset",
+    "rtree",
+    "sqlite3session",
+    "select",
+    "sqlite3rbu",
+    "status",
+    "stmt",
+    "table",
+    "threads",
+    "tokenize",
+    "treeview",
+    "trigger",
+    "update",
+    "upsert",
+    "utf",
+    "util",
+    "vacuum",
+    "vdbe",
+    "vdbeapi",
+    "vdbeaux",
+    "vdbeblob",
+    "vdbemem",
+    "vdbesort",
+    "vdbetrace",
+    "vdbevtab",
+    "vtab",
+    "wal",
+    "walker",
+    "where",
+    "wherecode",
+    "whereexpr",
+    "window"
+  ],
+  "hot": [
+    "btree",
+    "vdbe",
+    "vdbesort",
+    "pcache1",
+    "vdbeaux",
+    "util",
+    "vdbemem",
+    "func",
+    "pager",
+    "pcache"
+  ],
+  "plans": {
+    "O2": {
+      "title": "全库直接编译 O2",
+      "group": "对照",
+      "base": "O2",
+      "overrides": {}
+    },
+    "O3": {
+      "title": "全库直接编译 O3",
+      "group": "对照",
+      "base": "O3",
+      "overrides": {}
+    },
+    "IR2": {
+      "title": "十热点独立 IR 流程 IR2",
+      "group": "对照",
+      "base": "IR2",
+      "overrides": {}
+    },
+    "IR3": {
+      "title": "十热点独立 IR 流程 IR3",
+      "group": "对照",
+      "base": "IR3",
+      "overrides": {}
+    },
+    "P01": {
+      "title": "仅排序升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "vdbesort": "O3"
+      }
+    },
+    "P02": {
+      "title": "仅 B 树升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "btree": "O3"
+      }
+    },
+    "P03": {
+      "title": "仅解释器升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "vdbe": "O3"
+      }
+    },
+    "P04": {
+      "title": "排序、B 树和解释器升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "btree": "O3",
+        "vdbe": "O3",
+        "vdbesort": "O3"
+      }
+    },
+    "P05": {
+      "title": "十热点升至 O3，其他保留 O2",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "btree": "O3",
+        "vdbe": "O3",
+        "vdbesort": "O3",
+        "pcache1": "O3",
+        "vdbeaux": "O3",
+        "util": "O3",
+        "vdbemem": "O3",
+        "func": "O3",
+        "pager": "O3",
+        "pcache": "O3"
+      }
+    },
+    "P06": {
+      "title": "解释器改用 O2",
+      "group": "分模块优化级别",
+      "base": "O3",
+      "overrides": {
+        "vdbe": "O2"
+      }
+    },
+    "P07": {
+      "title": "解释器和辅助逻辑优先体积",
+      "group": "分模块优化级别",
+      "base": "O3",
+      "overrides": {
+        "vdbe": "Os",
+        "vdbeaux": "Os"
+      }
+    },
+    "P08": {
+      "title": "排序和 B 树保留 O3，缓存层改用 Os",
+      "group": "分模块优化级别",
+      "base": "O3",
+      "overrides": {
+        "pcache1": "Os",
+        "pcache": "Os",
+        "pager": "Os"
+      }
+    },
+    "P09": {
+      "title": "解释器分支范围传播",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,sccp,correlated-propagation,constraint-elimination),default<O3>,function(adce)"
+      }
+    },
+    "P10": {
+      "title": "B 树条件跳转与约束消除",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,jump-threading,correlated-propagation),default<O3>,function(constraint-elimination)"
+      }
+    },
+    "P11": {
+      "title": "排序比较分支合并",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,mergeicmps,simplifycfg<hoist-common-insts;sink-common-insts>),default<O3>,function(instsimplify)"
+      }
+    },
+    "P12": {
+      "title": "解释器分发表与查找表",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,simplifycfg<switch-to-lookup;switch-range-to-icmp>),default<O3>,function(speculative-execution)"
+      }
+    },
+    "P13": {
+      "title": "绕开解释器查找表转换",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,lower-expect,simplifycfg<no-switch-to-lookup;forward-switch-cond>),default<O3>,function(jump-threading,adce)"
+      }
+    },
+    "P14": {
+      "title": "缓存热路径尾调用消除",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "pcache1": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)",
+        "pager": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)"
+      }
+    },
+    "P15": {
+      "title": "解释器调用点拆分",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,callsite-splitting,correlated-propagation),default<O3>,function(bdce)"
+      }
+    },
+    "P16": {
+      "title": "B 树冷热路径分离",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg,sccp,adce),default<O3>,hotcoldsplit,globaldce"
+      }
+    },
+    "P17": {
+      "title": "B 树基于 MemorySSA 的公共表达式消除",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,early-cse<memssa>,mldst-motion),default<O3>,function(dse)"
+      }
+    },
+    "P18": {
+      "title": "排序器新全局值编号",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,newgvn,adce),default<O3>,function(gvn-hoist)"
+      }
+    },
+    "P19": {
+      "title": "页面缓存消除重复加载",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "pcache1": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)",
+        "pcache": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P20": {
+      "title": "序列化与内存复制简化",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbeaux": "function(sroa,memcpyopt,dse),default<O3>,function(mldst-motion,memcpyopt)",
+        "vdbemem": "function(sroa,memcpyopt,dse),default<O3>,function(mldst-motion,memcpyopt)"
+      }
+    },
+    "P21": {
+      "title": "排序公共运算上提和下沉",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,gvn-hoist,gvn-sink),default<O3>,function(dse)"
+      }
+    },
+    "P22": {
+      "title": "B 树保留加载时机",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg,gvn<no-load-pre>,mldst-motion<no-split-footer-bb>),default<O3>,function(sink)"
+      }
+    },
+    "P23": {
+      "title": "解释器内存冗余与死位消除",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,early-cse<memssa>,dse,bdce),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P24": {
+      "title": "页管理和缓存新值编号",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "pager": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)",
+        "pcache1": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)"
+      }
+    },
+    "P25": {
+      "title": "B 树内部函数参数提升",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa),cgscc(function-attrs,argpromotion),deadargelim,default<O3>,globaldce"
+      }
+    },
+    "P26": {
+      "title": "排序器先行内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg),cgscc(inline),ipsccp,default<O3>,globaldce"
+      }
+    },
+    "P27": {
+      "title": "解释器部分内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa),partial-inliner,ipsccp,default<O3>,deadargelim"
+      }
+    },
+    "P28": {
+      "title": "变量长度整数跨过程常量传播",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "util": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge",
+        "vdbeaux": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge"
+      }
+    },
+    "P29": {
+      "title": "缓存函数属性与提前内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "pcache1": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce",
+        "pcache": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce"
+      }
+    },
+    "P30": {
+      "title": "B 树模块内联与间接调用传播",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg),called-value-propagation,module-inline,default<O3>,globalopt"
+      }
+    },
+    "P31": {
+      "title": "聚合函数特化",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "func": "function(sroa),ipsccp,function-specialization,default<O3>,globaldce,constmerge",
+        "vdbemem": "function(sroa),ipsccp,function-specialization,default<O3>,globaldce,constmerge"
+      }
+    },
+    "P32": {
+      "title": "解释器控制内联体积",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg),scc-oz-module-inliner,deadargelim,default<O3>,mergefunc",
+        "vdbeaux": "function(mem2reg),scc-oz-module-inliner,deadargelim,default<O3>,mergefunc"
+      }
+    },
+    "P33": {
+      "title": "排序循环旋转和循环不变量外提",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,loop-simplify,loop-mssa(loop-rotate,licm)),default<O3>,function(loop-sink)"
+      }
+    },
+    "P34": {
+      "title": "B 树归纳变量与循环删除",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg,loop-simplify,lcssa,loop(indvars,loop-deletion)),default<O3>,function(loop-load-elim)"
+      }
+    },
+    "P35": {
+      "title": "排序循环分支外提",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-mssa(loop-rotate,licm,simple-loop-unswitch<nontrivial>)),default<O3>,function(gvn-hoist,adce)"
+      }
+    },
+    "P36": {
+      "title": "排序部分展开与余数循环",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,loop-unroll<O3;partial;runtime;full-unroll-max=8>),default<O3>,function(vector-combine)"
+      }
+    },
+    "P37": {
+      "title": "B 树限制展开与循环内加载",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,loop-unroll<O2;no-runtime;no-partial;full-unroll-max=4>),default<O3>,function(loop-load-elim)"
+      }
+    },
+    "P38": {
+      "title": "排序访存向量化",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-distribute,loop-vectorize),default<O3>,function(load-store-vectorizer,vector-combine)"
+      }
+    },
+    "P39": {
+      "title": "缓存与页访问预取",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "pager": "function(mem2reg,loop-mssa(loop-rotate,licm),loop-data-prefetch),default<O3>,function(slp-vectorizer)",
+        "pcache1": "function(mem2reg,loop-mssa(loop-rotate,licm),loop-data-prefetch),default<O3>,function(slp-vectorizer)"
+      }
+    },
+    "P40": {
+      "title": "解码循环惯用法与标量打包",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "util": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)",
+        "vdbeaux": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)"
+      }
+    },
+    "P41": {
+      "title": "变长整数位运算简化",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "util": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)",
+        "vdbeaux": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)"
+      }
+    },
+    "P42": {
+      "title": "B 树寻址偏移分解与强度削减",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,separate-const-offset-from-gep,slsr),default<O3>,function(nary-reassociate)"
+      }
+    },
+    "P43": {
+      "title": "排序索引表达式重排",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,reassociate,nary-reassociate,slsr),default<O3>,function(consthoist)"
+      }
+    },
+    "P44": {
+      "title": "聚合算术与除余配对",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "func": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)",
+        "util": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)"
+      }
+    },
+    "P45": {
+      "title": "解释器公共代码与常量提升",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,simplifycfg<hoist-common-insts>,gvn-hoist),default<O3>,function(consthoist)"
+      }
+    },
+    "P46": {
+      "title": "排序器压缩与合并函数",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,mergereturn,instsimplify),default<Os>,mergefunc,constmerge"
+      }
+    },
+    "P47": {
+      "title": "B 树代码下沉与相似比较合并",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,mergeicmps,sink),default<O3>,function(simplifycfg<sink-common-insts>,dce)"
+      }
+    },
+    "P48": {
+      "title": "解释器精简控制流和重复函数",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,sccp,adce),default<Os>,globaldce,mergefunc"
+      }
+    },
+    "P49": {
+      "title": "关联查询：B 树访存、解释器分支、缓存加载",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,early-cse<memssa>,mldst-motion),default<O3>,function(dse)",
+        "vdbe": "function(mem2reg,sccp,correlated-propagation,constraint-elimination),default<O3>,function(adce)",
+        "pcache1": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)",
+        "pcache": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P50": {
+      "title": "排序与解释器联合内联",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg),cgscc(inline),ipsccp,default<O3>,globaldce",
+        "vdbe": "function(sroa),partial-inliner,ipsccp,default<O3>,deadargelim"
+      }
+    },
+    "P51": {
+      "title": "排序比较、B 树约束和变长整数",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,mergeicmps,simplifycfg<hoist-common-insts;sink-common-insts>),default<O3>,function(instsimplify)",
+        "btree": "function(sroa,jump-threading,correlated-propagation),default<O3>,function(constraint-elimination)",
+        "util": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)",
+        "vdbeaux": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)"
+      }
+    },
+    "P52": {
+      "title": "关联查询：B 树参数提升和页缓存",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa),cgscc(function-attrs,argpromotion),deadargelim,default<O3>,globaldce",
+        "pager": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)",
+        "pcache1": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)",
+        "util": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge",
+        "vdbeaux": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge"
+      }
+    },
+    "P53": {
+      "title": "循环与寻址：排序外提、B 树偏移、解码",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-mssa(loop-rotate,licm,simple-loop-unswitch<nontrivial>)),default<O3>,function(gvn-hoist,adce)",
+        "btree": "function(sroa,separate-const-offset-from-gep,slsr),default<O3>,function(nary-reassociate)",
+        "util": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)",
+        "vdbeaux": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)"
+      }
+    },
+    "P54": {
+      "title": "分组聚合：排序打包、聚合算术、解释器访存",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-distribute,loop-vectorize),default<O3>,function(load-store-vectorizer,vector-combine)",
+        "func": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)",
+        "util": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)",
+        "vdbe": "function(sroa,early-cse<memssa>,dse,bdce),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P55": {
+      "title": "控制代码体积：解释器、排序和缓存",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,sccp,adce),default<Os>,globaldce,mergefunc",
+        "vdbesort": "function(mem2reg,mergereturn,instsimplify),default<Os>,mergefunc,constmerge",
+        "pcache1": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce",
+        "pcache": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce"
+      }
+    },
+    "P56": {
+      "title": "冷热路径：排序展开、B 树冗余、缓存尾调用",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,loop-unroll<O3;partial;runtime;full-unroll-max=8>),default<O3>,function(vector-combine)",
+        "btree": "function(mem2reg,gvn<no-load-pre>,mldst-motion<no-split-footer-bb>),default<O3>,function(sink)",
+        "pcache1": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)",
+        "pager": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)"
+      }
+    }
+  },
+  "active": [
+    "O2",
+    "O3",
+    "IR2",
+    "IR3",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P20",
+    "P21",
+    "P22",
+    "P23",
+    "P24",
+    "P25",
+    "P26",
+    "P27",
+    "P28",
+    "P29",
+    "P30",
+    "P31",
+    "P32",
+    "P33",
+    "P34",
+    "P36",
+    "P37",
+    "P38",
+    "P39",
+    "P40",
+    "P41",
+    "P42",
+    "P43",
+    "P44",
+    "P45",
+    "P46",
+    "P47",
+    "P48",
+    "P49",
+    "P50",
+    "P51",
+    "P52",
+    "P53",
+    "P54",
+    "P55",
+    "P56"
+  ],
+  "skipped": {
+    "P35": "same objects as P33"
+  },
+  "priority": [
+    "P04",
+    "P05",
+    "P09",
+    "P17",
+    "P26",
+    "P33",
+    "P49",
+    "P51"
+  ],
+  "data": {
+    "source": "2019-Oct.csv",
+    "skip": 720896,
+    "rows": 262144,
+    "bytes": 8769536,
+    "db_sha256": "a6edec4373e0e29fd062d19b421de8f7e79615dffc4fae46f751049a275ae546",
+    "events_sha256": "52c4a8f114ef631c5bec217876c76c72f5dc34acc4e932052733de33fb79d89d",
+    "oracle_sha256": "2f7862a812dd124800bd6a0ef50c05bb95ebfd288085db7863af7fef73b1d14c",
+    "reference_sqlite": "3.43.1",
+    "same_sql_as_kaggle": true,
+    "same_db_as_kaggle": true
+  },
+  "sqlite_sources": {
+    "alter.c": "36c4b6b97a9c1cf8d579c06ac367d0b08cbff0b513bb9fbe9b4cb3b9f1ad6660",
+    "analyze.c": "fa776e1d3c9931fc47bc88c5bf561d722c5a022edab6824c15aaf10b6ada2ba7",
+    "attach.c": "eba7562798333497a7b8c0b6bcabf8ce9b87aa77d82ca1fe4df24a90e2fbaba9",
+    "auth.c": "5f539afc827a789cde960c7fa92d344bb4a16f28f51ed32fb8d5b197ed1255f7",
+    "backup.c": "ee4cbfc7d8afb311d12cc106d645764a3e18266694f003438b410bfa33764ef7",
+    "bitvec.c": "fac6b60f995adf2ea8309c982d1c6179f372ebacfb455c32325077227837b0f7",
+    "btmutex.c": "1933f13ee20bd0bd515b5e76e84027435720eed64bc2e6009249b47534b7eaaa",
+    "btree.c": "2ff8f66aa02a8c7b6f88e5a946170aa959535b8825344bbeadf578bae5a59724",
+    "btree.h": "e6a512760ae57f8e524611bde4d47c243db09fe5f685e0e5d3d28264b4879aba",
+    "btreeInt.h": "48e437da1cafb4dbc627d445a616830a646a79b861a327f448069092dec168d9",
+    "build.c": "705e42c97094677404c577d1ecb04906cc76adc63e32f281a4285c555f6d969d",
+    "callback.c": "03230107079ab2e52e4f3cdc80da7491ca612f9a837ff218583a76f27a7c0c36",
+    "complete.c": "2125ef12d26d89bceded3295a7543bcf42410727b984ff51e85bcc59fe6e9eb3",
+    "ctime.c": "0e854b82d890459bd1b72e12853022533cc33480aac896e32ce6a1cc900f312b",
+    "date.c": "c6f6838fd20a2e24013fd4b333265cf5c34b0894d7859127b05a5156cb369ece",
+    "dbpage.c": "95b65784ef331c00bedeec46fc28c4284d2aca7f5883e58344d97e126183a1f4",
+    "dbstat.c": "df012547023855b114955719e81f361dad63871aed0d1840bf6173f059c52f34",
+    "delete.c": "d918b5aed7f377b51e31f8d546cf723e63c48202cd5cde47366b184d45d59034",
+    "expr.c": "00fa780fd2a333a127be2b26aba17b20de96fe6d80a48f5584e460f7cac9b576",
+    "fault.c": "15870f52a73f0acbd1b76e9ab65e79d8a8ec5b6b4a1f746609ac1778380bf6f7",
+    "fkey.c": "00c37f2ca2ebc083033bdbbb95179d79aef4f27a27cd85aedd0ed3587bf87f12",
+    "fts3.c": "3d6ccb6738541d0f9dade3a39a640546440ad1d70d7f91170bb274156b126682",
+    "fts3.h": "9fcb32024cb4ae9ca1f6849efa1d2b9c89ce9e552178ddc61b3cb6100b0eca30",
+    "fts3Int.h": "0dacf1cd74746429647f97d9a304b1d91a7831519fbd0cd142558769595a44e8",
+    "fts3_aux.c": "1aea9b6f2a1fd7672895bd91f4837b39968c6b13a18a64d7f797b56da8f691d9",
+    "fts3_expr.c": "330d7424ffa68bddc0965ec9a08afbd2f7f02d9e712c3e22123266b9aa6f6f83",
+    "fts3_hash.c": "2ef0ee8c845072bd1f592649b302ea157f30a4f781e1018f0d5ed637ffb9a4bc",
+    "fts3_hash.h": "465582ce0fc1b4f5a0ea127f13235bca71f4765ada945a78e5dc2c44c4c3c393",
+    "fts3_icu.c": "c788eae1d067e98600c1f1bfc5502501d79de6f1330e39296676cfdfafa4b895",
+    "fts3_porter.c": "ae83527db65b451edac4ef41a9627036598db464b5a0613d0adb471db48b526f",
+    "fts3_snippet.c": "a98696fe0d4ca79544c09392d084c1f3f1479db41b353bab22b088aa5cdd80da",
+    "fts3_tokenizer.c": "9849f7749da3bd9b10c2f8cab46f9fdd270f9088dad10e1a5cd39263ecb63617",
+    "fts3_tokenizer.h": "ef6041a2bb8d5e9e31511cd784dadcf4d47b29f3307cf437e3414326f60308fb",
+    "fts3_tokenizer1.c": "bc0a0f4025fc3e207ba0f149aec587de03c81b2456ede7906ddb04140f89fd2b",
+    "fts3_tokenize_vtab.c": "e55ebcd35e3ed1469a40d5e3a559d986c4efba6671223abecb10a2175b348963",
+    "fts3_unicode.c": "db40660a267b4332c99ff396c9f4ebeb9d8a39d508a9249e38c8b8da8726bb2c",
+    "fts3_unicode2.c": "9c6cb2641d9ac7c15cd9109f95692c07e720a8b988e377351cd0bb290e666c06",
+    "fts3_write.c": "8c52e43934a01545d8dc150f8752ef30f85b0b8a76da724462b2ba8e15c0d9b4",
+    "fts5.c": "927b647123f4d08ecf00e3d80d3edc48efac85fb60ab7190d2f74a49e682b788",
+    "fts5.h": "172dee881fb9905a825d51efaeb903cf9fc247262db54ca4c4b13de580f0fad4",
+    "func.c": "1c3393ade13667182c0ddfc69d2d5601222e036fcd72286ac56084fbc58f4f6a",
+    "global.c": "3587266a1a73e09914a4820186cbceb8bd22e0fe63d7e169fa59532adce938de",
+    "hash.c": "9379dd8a184a5a51a3375e095aa304d6732deb4cc99afce94eb2885c448b84a8",
+    "hash.h": "b86508766ea7a672f24b804f2c74b2ac15b0fc085a8cd2d9a5ec0bd72a8b63cb",
+    "hwtime.h": "f73ea884c054335d81c0ebd0b40c7cc03921f455efd64674114223dd32756adb",
+    "icu.c": "bfc097dd49925ef26b619c7b2a6d6a5d397f2de876a6b6953a2a5e4b524952b0",
+    "insert.c": "4917effa365606b49c6b465313b8bb016d29b5f7c775ca2b06469e1db165ea8f",
+    "json.c": "489db3f8f5fba6949e699fd7da5b6b04fa1eb9e1f86623bea7a618c22f3d2f19",
+    "keywordhash.h": "a29a36eb921775aee6bd9b0fb1b2908593dd182503eff3344d8014f7d1ed2be0",
+    "legacy.c": "a9491dee918654a10468df6e09f3fa538be888e93450331782812ef277bf1c74",
+    "loadext.c": "e748027ac7d74ec92fdb1186d53286d6f374780f2f0847334754feddbea5b479",
+    "main.c": "dca14e1c115d6d8ddbc655f3f91afaa49826bf0d4d0695afc9c1cf5408108c6d",
+    "malloc.c": "4e0353d927fdbb5a86665c59c1bc0421efe52be9d59112ae170433e01409ffc9",
+    "mem0.c": "22556c8e2011a7e0487f8ec88873a5deb1f7eb13b3e503f6658acd6809b2426e",
+    "mem1.c": "62e0fc49a1bf8b6e291952995a946065732ab014b6dba3d04b8fd904d824bdb7",
+    "mem2.c": "9e838ebbfe6e417883bf99d6ec7ea0ce18fc129ac665e3cbc99e24622b106ed2",
+    "mem3.c": "1cecfcf846693f21fd3f47b239a45a9986ac60eb852eae76d2387126b4a5cad9",
+    "mem5.c": "83a0ae8393cab4e14a14724452986cbf3b8ad8d1916691c19337d3ae4df5442c",
+    "memdb.c": "5dc44500c4e9a13e212e477f4d2f9c3ce6fe933e153cc485e5fc5267787bea3f",
+    "memjournal.c": "abb378b0fde5ac60076dfb42b36d5951003475b89fcb5da7dd122df5a6aa8264",
+    "msvc.h": "d2402dad40c4dc46ed0e9c9c65e51ac4036c39e7e8c5811f13990a6c30cbcc39",
+    "mutex.c": "dc4bd080708e914af071fae23952b151e571c617a061c25cffe625c93d54693a",
+    "mutex.h": "d53a5dd29e00bb10a2ffd05eef0a2f74b7d656176e08bfb27e83e50ab47aa993",
+    "mutex_noop.c": "9810c814f82605fa1b5ca805fdb661bc54d13ec0264fce4eab9262740abf5bd1",
+    "mutex_unix.c": "f9a625d7e71f9d64c772409df2c2f437a40960ad43c8bc8c429fd786b8918415",
+    "mutex_w32.c": "21d2cd9149a9bbbbfe2b7870fbbe12f8e18cd877da9f12063d8ae833a640e4da",
+    "notify.c": "519e8b9d1ed2f31988a5f143ceb7b9afe2a4198dc3d2594c8862227f258d9830",
+    "opcodes.c": "67060c2e4336f10d5f10e8caa19fc16218a1fcf36d13bb6c094e7869673bf524",
+    "opcodes.h": "745393c0e28b5c35c89fea6800fd80f316ebf6e669185b8bcc07145a3bfd6858",
+    "os.c": "5a0215ebd700239157e13df763b7b64310b2de0211e5f8ed0f2b1e32140a0ad4",
+    "os.h": "2837c7443ac1d54e6c3d81dbbe3c24f4c1c79cd9a282cbf5bce98ad6b538a967",
+    "os_common.h": "8d949f800e81db08edd62b43b905b9eae4a429614c761a7ba1b5d04565260de8",
+    "os_kv.c": "f3e6e88aa2552c03530bdd0ca66b21bb291d0e063d2c2cb41e82d5e20906c891",
+    "os_setup.h": "24418c600172710101b70e2ba4a65fa548d71ebaa704eddcab902c5094f6b999",
+    "os_unix.c": "4f2799675dd370a79d501d1be830a5a33ad4cff5fffa9cef3cb3b24b0bc80dd3",
+    "os_win.c": "6d203c65d208347b405a798d0042858e85966aa2c99005d3925af2c75e484b83",
+    "os_win.h": "cda3bb154a3b87be31b4fd9e79ec7f0743c94344bf4a81f94a6d7b62a8473089",
+    "pager.c": "0936a093b301cfadcf34d384698fe7eb34e507239d400572f73e8cd12ef88939",
+    "pager.h": "8c3a6141e43aefdd402ae455514c225d9849d7b9813272d90a0da4c7aac4b38b",
+    "parse.c": "77ff8fda334c8b0cc01f5734765f994417ba81417d50dedf3d0d7241fe8a4a52",
+    "parse.h": "bf8058d86e0b5fb75168e288a35c88a651fe7ec4fe43bfdaccc3dae9d4e06674",
+    "pcache.c": "084c50d96fcb880ff5513ec1f203ef1eaa15b29fe75c1ca4e572315f5c141ecc",
+    "pcache.h": "b9a446dc6ee8a3b399af681d3fcae605a34c302246473daaa33828faa5fd81e9",
+    "pcache1.c": "ded4afe07dbc27290f749805e6149154d32553a3611d215053ac2d166bda7e41",
+    "pragma.c": "6c152895b2e85b9fa855891b199df8d57184ae6772c5eb682c0b0cd32d455b74",
+    "pragma.h": "a24992bb7b0e3e9192818af4a48625e37e7eb140f135cd94d1a6a8d2a06201c7",
+    "prepare.c": "bac6f034ef0d05a846f4bd08e3afd12b6b53b1ebbbb95de484534117f97611ff",
+    "printf.c": "d84281e90b1fa0815f4f2ebc6da60ccf0062cbe2614166a05fb32353492bce7a",
+    "random.c": "d25ba0221b50349bb75ab568813e6f9f4882f883dbe093dd06859d40439bdb2a",
+    "resolve.c": "8bff491307d3adfc12dea4603f8072762451f16533bc88463f5412423a702950",
+    "rowset.c": "6b5a46d0ea3d08264dfda56dc6562421c62f43158e12f054aa9c1af4f5aab3b3",
+    "rtree.c": "eedf6584f6babb1ef27d2b9fcbee7790f9b8d1bf2f0ef221299ae9e30043e6ff",
+    "rtree.h": "fd9059f47767e5665bef6f71adfd0dbb74ce1fa3b9c6c2938374d4f8534b16d7",
+    "select.c": "6b8df64c190f8e6f880ebc276c7b5ea213e3b2fc7a0918506dae91de14c4cc30",
+    "sqlite3.h": "abd1514e0351f79393d1be882830afdb40a8099e8257f311f0bfdf8486f11bea",
+    "sqlite3ext.h": "9a91de0d5e5ccc04ec59041275c67972d6f8894f7543a10033e387b69987beb5",
+    "sqlite3rbu.c": "dda147801f5bff9c6602b2f78831ad22a3759668629907d6c84e5d923214e36e",
+    "sqlite3rbu.h": "78d951c78b37cfc1e7b8614dcb23437e704565eaf7f358adb5ecc5bfbd40ceb8",
+    "sqlite3session.c": "a48793218b90470051e17be93ead860a0cb124d95358039b4a50df32bbc808cd",
+    "sqlite3session.h": "6600fa36808724de48ce69064a55d9a9e0002214c5847694a0509cfe02c87098",
+    "sqliteicu.h": "a9c76db050cfa8842b8b0d5d38541b08578c654ccdda6861a9c00e58ea7446e9",
+    "sqliteInt.h": "eccb7302d94bf8c3e06f01418b5fa6e30676068a365ce62ce4e721108b305c0a",
+    "sqliteLimit.h": "c6765dd331223520f456ad33797b9495dc80dfdcbe71fe85cddc34d5f2ccac94",
+    "status.c": "ed902fad236d6ad2b537dc3810ac959fb6620904cb91bc6d9333337976b30d09",
+    "stmt.c": "b4276652507484053119a9124c901fd20861bcc0e3f2e723ac80a19eba135662",
+    "table.c": "3b4925818221c7cc42e2ad053123c5bd1d7603ac02551d0a0b9c5b1dbb2f01da",
+    "threads.c": "481f16516d7505e28a6bf8e662ac2107d4a55db528409bca44b59eb582301e4c",
+    "tokenize.c": "aa4d325d1ee91f534bb18de831a64a2f957c7ce0c4902ff26fdde021b96a80b6",
+    "treeview.c": "2db5fa8c63a9ca233f56e928a75bbc5612a35620c8fb66a7dfca07ac8f82a661",
+    "trigger.c": "b7abb88e9e5f15ac65e5344e0610d7b4c3ec665c54bc1df6a4c30ebde12e2f60",
+    "update.c": "fb0f04e788a82db27a2934a15a9ae50725c48c9e2e4539e6b221135c913c980c",
+    "upsert.c": "3fb73667b7d75503b726f1838bbe66bbb8c46534cc6dae523479fcc7599d021f",
+    "utf.c": "04e3851f970ecbe7ce24a1d7e06b38c22c350d3fc3d4896a9038c3d1eaaa9b31",
+    "util.c": "aae4d628f6cbe44830ea01a7ca0edf5f52263ac0af828257ed80f65dc2900445",
+    "vacuum.c": "fd81899768a3d80bd0aa0a57e5b213caaeb0637f32f407973b113120ce034b54",
+    "vdbe.c": "48920dd7de7eaf003ece6ca31a90373cbf78b4bd4e5689bbe4340f0c5e4e7202",
+    "vdbe.h": "3c7df35838cd5d029f9a7d6a785c36f49bfd43ee02d2614015dcd004ace85a57",
+    "vdbeapi.c": "205acb3057124de63e9001c001dc74e1bfaccf29f34a7694d6904ad2656aeaf6",
+    "vdbeaux.c": "c4ae409d4b7c56fcd0ac5c20a832abfefa21b8b4a6122a0173e675b5c02e47b0",
+    "vdbeblob.c": "3302db8e6e14a27679cd340ff939389fdf49decfc2bd63c3bfdf79b3ec2a3040",
+    "vdbeInt.h": "43640a2ef099ab4bb2fec530e2fda87bd0b5de735abb7b36353e782400b3235d",
+    "vdbemem.c": "0164fb63844153c647519f910317ea0de9e022820803151d32a59c193e137986",
+    "vdbesort.c": "7fdb5b0202d3c54d1c1a397898e67eda023e01144ebc0f6dadbe6a54667297ea",
+    "vdbetrace.c": "5d357f5bf23e32dea9aed716a17d4e7b0cac6bdbea4bb9471ac225f92a3e5b42",
+    "vdbevtab.c": "0706c2341b2f2cf6a9a48b7df9082fd71f78c5018d3881753b5b207e2588ba15",
+    "vtab.c": "6eff5bbeddbfde29ca77020496324524b10884e7b2f49547e315980be4c3c098",
+    "vxworks.h": "96196419587bb2fd30207fc75c5c651256cb65eebeb006c8eb55a147a078df34",
+    "wal.c": "1075fc6dc228315fe842a8860c3d0f5bb6da32d07a468340b4035c8e59fe2ded",
+    "wal.h": "f6bfe44247d1abdebac7fef7fd1f55c307335bb8668888e1dfd0414da565e3cb",
+    "walker.c": "036bd1eb8dd046a78a5ef25efaffcbfffa87bc6c1f3759730193a4009825234d",
+    "where.c": "f6748d03d30cba41db7cbb9d9264bb836865fa19ca6b4912e626be5f56724f59",
+    "wherecode.c": "1322fa4ad021c0101f132a8d51204d76f482e3b244b5e7561704c98e5bda0082",
+    "whereexpr.c": "dd8dba2a7b8cc324cfa28b849a08040bf9e5045a24e8e774f2f7a401396741f0",
+    "whereInt.h": "54f869ad7018ba6c098e412f974408676a50bae56fed6ad47b3d0fc19dccaf89",
+    "window.c": "218741adf00b9d6092dd93cc74c29c2ed540bca4c9a5e9bff0e829d54726cf1b"
+  },
+  "driver_sha256": "8803ab602bfcc54b71683a738aa60e9d9f3862b02f6402f081e418d1505b792d"
+}

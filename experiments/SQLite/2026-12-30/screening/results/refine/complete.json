@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "stage": "refine",
+  "next": [
+    "P21",
+    "P26",
+    "P23",
+    "P15"
+  ],
+  "primary": null,
+  "observations": 144
+}

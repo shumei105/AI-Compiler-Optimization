@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# Build artifacts
+*.o
+*.so
+*.bc
+*.ll
+*.hap
+build/
+.gradle/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Signing and credentials
+*.p12
+*.pfx
+*.jks
+*.pem
+*.key
+*.p7b
+.env
+
+# Archives
+*.zip

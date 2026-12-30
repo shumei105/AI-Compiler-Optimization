@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "stage": "screen",
+  "next": [
+    "P44",
+    "P56",
+    "P26",
+    "P15",
+    "P05",
+    "P51",
+    "P23",
+    "P21"
+  ],
+  "primary": null,
+  "observations": 332
+}

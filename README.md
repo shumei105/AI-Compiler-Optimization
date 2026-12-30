@@ -14,3 +14,33 @@
 | 五模块联合优化（C048，split16） | 407.823 | 436.680 | 811,848 |
 
 [查看完整报告与 Pass 组合](AI-Compiler-Optimization/experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/README.md) · [逐轮计时](AI-Compiler-Optimization/experiments/sqlite/v9.4/harmonyos-mate60pro-20261229/raw.csv) · [各模块实际执行的 Pass](AI-Compiler-Optimization/pass_configs/sqlite_v94_harmonyos.csv)
+## 2026-12-30：SQLite 模块级 Pass 搜索与鸿蒙真机复测
+
+### 实验规模
+
+- 候选编译优化方案：56 种
+- 有效初测方案：55 种
+- 初测有效性能测量：732 次
+- 真机复测：36 轮，共216次有效性能测量
+- 累计有效性能测量：948 次
+
+### 主要实验成果
+
+| 优化方案 | 相比 O2 耗时下降 | 相比 O3 耗时下降 |
+|---|---:|---:|
+| 解释器调用点拆分 | 3.54% | 1.42% |
+| 排序公共运算上提与下沉 | 3.35% | 1.46% |
+| 排序器先行内联 | 3.27% | 0.89% |
+| 解释器内存冗余与死位消除 | 2.84% | 0.72% |
+
+解释器调用点拆分方案综合表现最佳，在全部6个复测批次中均取得正向收益，P95耗时下降3.16%，动态库体积缩减0.075%。
+
+### 实验资料
+
+- [完整实验报告](experiments/SQLite/2026-12-30/report.md)
+- [V9.5 初测代码](experiments/SQLite/2026-12-30/screening/scripts/)
+- [V9.5 初测结果](experiments/SQLite/2026-12-30/screening/results/)
+- [V9.6 复测代码](experiments/SQLite/2026-12-30/retest/scripts/)
+- [V9.6 复测结果](experiments/SQLite/2026-12-30/retest/results/)
+
+下一阶段将开展模块级优势 Pass 组合融合、IR3 消融实验及跨数据集泛化验证。

@@ -1,0 +1,618 @@
+{
+  "hot": [
+    "btree",
+    "vdbe",
+    "vdbesort",
+    "pcache1",
+    "vdbeaux",
+    "util",
+    "vdbemem",
+    "func",
+    "pager",
+    "pcache"
+  ],
+  "priority": [
+    "P04",
+    "P05",
+    "P09",
+    "P17",
+    "P26",
+    "P33",
+    "P49",
+    "P51"
+  ],
+  "plans": {
+    "O2": {
+      "title": "全库直接编译 O2",
+      "group": "对照",
+      "base": "O2",
+      "overrides": {}
+    },
+    "O3": {
+      "title": "全库直接编译 O3",
+      "group": "对照",
+      "base": "O3",
+      "overrides": {}
+    },
+    "IR2": {
+      "title": "十热点独立 IR 流程 IR2",
+      "group": "对照",
+      "base": "IR2",
+      "overrides": {}
+    },
+    "IR3": {
+      "title": "十热点独立 IR 流程 IR3",
+      "group": "对照",
+      "base": "IR3",
+      "overrides": {}
+    },
+    "P01": {
+      "title": "仅排序升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "vdbesort": "O3"
+      }
+    },
+    "P02": {
+      "title": "仅 B 树升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "btree": "O3"
+      }
+    },
+    "P03": {
+      "title": "仅解释器升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "vdbe": "O3"
+      }
+    },
+    "P04": {
+      "title": "排序、B 树和解释器升至 O3",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "btree": "O3",
+        "vdbe": "O3",
+        "vdbesort": "O3"
+      }
+    },
+    "P05": {
+      "title": "十热点升至 O3，其他保留 O2",
+      "group": "分模块优化级别",
+      "base": "O2",
+      "overrides": {
+        "btree": "O3",
+        "vdbe": "O3",
+        "vdbesort": "O3",
+        "pcache1": "O3",
+        "vdbeaux": "O3",
+        "util": "O3",
+        "vdbemem": "O3",
+        "func": "O3",
+        "pager": "O3",
+        "pcache": "O3"
+      }
+    },
+    "P06": {
+      "title": "解释器改用 O2",
+      "group": "分模块优化级别",
+      "base": "O3",
+      "overrides": {
+        "vdbe": "O2"
+      }
+    },
+    "P07": {
+      "title": "解释器和辅助逻辑优先体积",
+      "group": "分模块优化级别",
+      "base": "O3",
+      "overrides": {
+        "vdbe": "Os",
+        "vdbeaux": "Os"
+      }
+    },
+    "P08": {
+      "title": "排序和 B 树保留 O3，缓存层改用 Os",
+      "group": "分模块优化级别",
+      "base": "O3",
+      "overrides": {
+        "pcache1": "Os",
+        "pcache": "Os",
+        "pager": "Os"
+      }
+    },
+    "P09": {
+      "title": "解释器分支范围传播",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,sccp,correlated-propagation,constraint-elimination),default<O3>,function(adce)"
+      }
+    },
+    "P10": {
+      "title": "B 树条件跳转与约束消除",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,jump-threading,correlated-propagation),default<O3>,function(constraint-elimination)"
+      }
+    },
+    "P11": {
+      "title": "排序比较分支合并",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,mergeicmps,simplifycfg<hoist-common-insts;sink-common-insts>),default<O3>,function(instsimplify)"
+      }
+    },
+    "P12": {
+      "title": "解释器分发表与查找表",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,simplifycfg<switch-to-lookup;switch-range-to-icmp>),default<O3>,function(speculative-execution)"
+      }
+    },
+    "P13": {
+      "title": "绕开解释器查找表转换",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,lower-expect,simplifycfg<no-switch-to-lookup;forward-switch-cond>),default<O3>,function(jump-threading,adce)"
+      }
+    },
+    "P14": {
+      "title": "缓存热路径尾调用消除",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "pcache1": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)",
+        "pager": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)"
+      }
+    },
+    "P15": {
+      "title": "解释器调用点拆分",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,callsite-splitting,correlated-propagation),default<O3>,function(bdce)"
+      }
+    },
+    "P16": {
+      "title": "B 树冷热路径分离",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg,sccp,adce),default<O3>,hotcoldsplit,globaldce"
+      }
+    },
+    "P17": {
+      "title": "B 树基于 MemorySSA 的公共表达式消除",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,early-cse<memssa>,mldst-motion),default<O3>,function(dse)"
+      }
+    },
+    "P18": {
+      "title": "排序器新全局值编号",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,newgvn,adce),default<O3>,function(gvn-hoist)"
+      }
+    },
+    "P19": {
+      "title": "页面缓存消除重复加载",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "pcache1": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)",
+        "pcache": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P20": {
+      "title": "序列化与内存复制简化",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbeaux": "function(sroa,memcpyopt,dse),default<O3>,function(mldst-motion,memcpyopt)",
+        "vdbemem": "function(sroa,memcpyopt,dse),default<O3>,function(mldst-motion,memcpyopt)"
+      }
+    },
+    "P21": {
+      "title": "排序公共运算上提和下沉",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,gvn-hoist,gvn-sink),default<O3>,function(dse)"
+      }
+    },
+    "P22": {
+      "title": "B 树保留加载时机",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg,gvn<no-load-pre>,mldst-motion<no-split-footer-bb>),default<O3>,function(sink)"
+      }
+    },
+    "P23": {
+      "title": "解释器内存冗余与死位消除",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,early-cse<memssa>,dse,bdce),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P24": {
+      "title": "页管理和缓存新值编号",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "pager": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)",
+        "pcache1": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)"
+      }
+    },
+    "P25": {
+      "title": "B 树内部函数参数提升",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa),cgscc(function-attrs,argpromotion),deadargelim,default<O3>,globaldce"
+      }
+    },
+    "P26": {
+      "title": "排序器先行内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg),cgscc(inline),ipsccp,default<O3>,globaldce"
+      }
+    },
+    "P27": {
+      "title": "解释器部分内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa),partial-inliner,ipsccp,default<O3>,deadargelim"
+      }
+    },
+    "P28": {
+      "title": "变量长度整数跨过程常量传播",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "util": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge",
+        "vdbeaux": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge"
+      }
+    },
+    "P29": {
+      "title": "缓存函数属性与提前内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "pcache1": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce",
+        "pcache": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce"
+      }
+    },
+    "P30": {
+      "title": "B 树模块内联与间接调用传播",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg),called-value-propagation,module-inline,default<O3>,globalopt"
+      }
+    },
+    "P31": {
+      "title": "聚合函数特化",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "func": "function(sroa),ipsccp,function-specialization,default<O3>,globaldce,constmerge",
+        "vdbemem": "function(sroa),ipsccp,function-specialization,default<O3>,globaldce,constmerge"
+      }
+    },
+    "P32": {
+      "title": "解释器控制内联体积",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg),scc-oz-module-inliner,deadargelim,default<O3>,mergefunc",
+        "vdbeaux": "function(mem2reg),scc-oz-module-inliner,deadargelim,default<O3>,mergefunc"
+      }
+    },
+    "P33": {
+      "title": "排序循环旋转和循环不变量外提",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,loop-simplify,loop-mssa(loop-rotate,licm)),default<O3>,function(loop-sink)"
+      }
+    },
+    "P34": {
+      "title": "B 树归纳变量与循环删除",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(mem2reg,loop-simplify,lcssa,loop(indvars,loop-deletion)),default<O3>,function(loop-load-elim)"
+      }
+    },
+    "P35": {
+      "title": "排序循环分支外提",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-mssa(loop-rotate,licm,simple-loop-unswitch<nontrivial>)),default<O3>,function(gvn-hoist,adce)"
+      }
+    },
+    "P36": {
+      "title": "排序部分展开与余数循环",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,loop-unroll<O3;partial;runtime;full-unroll-max=8>),default<O3>,function(vector-combine)"
+      }
+    },
+    "P37": {
+      "title": "B 树限制展开与循环内加载",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,loop-unroll<O2;no-runtime;no-partial;full-unroll-max=4>),default<O3>,function(loop-load-elim)"
+      }
+    },
+    "P38": {
+      "title": "排序访存向量化",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-distribute,loop-vectorize),default<O3>,function(load-store-vectorizer,vector-combine)"
+      }
+    },
+    "P39": {
+      "title": "缓存与页访问预取",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "pager": "function(mem2reg,loop-mssa(loop-rotate,licm),loop-data-prefetch),default<O3>,function(slp-vectorizer)",
+        "pcache1": "function(mem2reg,loop-mssa(loop-rotate,licm),loop-data-prefetch),default<O3>,function(slp-vectorizer)"
+      }
+    },
+    "P40": {
+      "title": "解码循环惯用法与标量打包",
+      "group": "循环与向量化",
+      "base": "IR3",
+      "overrides": {
+        "util": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)",
+        "vdbeaux": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)"
+      }
+    },
+    "P41": {
+      "title": "变长整数位运算简化",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "util": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)",
+        "vdbeaux": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)"
+      }
+    },
+    "P42": {
+      "title": "B 树寻址偏移分解与强度削减",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,separate-const-offset-from-gep,slsr),default<O3>,function(nary-reassociate)"
+      }
+    },
+    "P43": {
+      "title": "排序索引表达式重排",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,reassociate,nary-reassociate,slsr),default<O3>,function(consthoist)"
+      }
+    },
+    "P44": {
+      "title": "聚合算术与除余配对",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "func": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)",
+        "util": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)"
+      }
+    },
+    "P45": {
+      "title": "解释器公共代码与常量提升",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(mem2reg,simplifycfg<hoist-common-insts>,gvn-hoist),default<O3>,function(consthoist)"
+      }
+    },
+    "P46": {
+      "title": "排序器压缩与合并函数",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,mergereturn,instsimplify),default<Os>,mergefunc,constmerge"
+      }
+    },
+    "P47": {
+      "title": "B 树代码下沉与相似比较合并",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,mergeicmps,sink),default<O3>,function(simplifycfg<sink-common-insts>,dce)"
+      }
+    },
+    "P48": {
+      "title": "解释器精简控制流和重复函数",
+      "group": "整数、地址与代码布局",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,sccp,adce),default<Os>,globaldce,mergefunc"
+      }
+    },
+    "P49": {
+      "title": "关联查询：B 树访存、解释器分支、缓存加载",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa,early-cse<memssa>,mldst-motion),default<O3>,function(dse)",
+        "vdbe": "function(mem2reg,sccp,correlated-propagation,constraint-elimination),default<O3>,function(adce)",
+        "pcache1": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)",
+        "pcache": "function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P50": {
+      "title": "排序与解释器联合内联",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg),cgscc(inline),ipsccp,default<O3>,globaldce",
+        "vdbe": "function(sroa),partial-inliner,ipsccp,default<O3>,deadargelim"
+      }
+    },
+    "P51": {
+      "title": "排序比较、B 树约束和变长整数",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,mergeicmps,simplifycfg<hoist-common-insts;sink-common-insts>),default<O3>,function(instsimplify)",
+        "btree": "function(sroa,jump-threading,correlated-propagation),default<O3>,function(constraint-elimination)",
+        "util": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)",
+        "vdbeaux": "function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)"
+      }
+    },
+    "P52": {
+      "title": "关联查询：B 树参数提升和页缓存",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "btree": "function(sroa),cgscc(function-attrs,argpromotion),deadargelim,default<O3>,globaldce",
+        "pager": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)",
+        "pcache1": "function(sroa,newgvn,memcpyopt),default<O3>,function(adce)",
+        "util": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge",
+        "vdbeaux": "function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge"
+      }
+    },
+    "P53": {
+      "title": "循环与寻址：排序外提、B 树偏移、解码",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-mssa(loop-rotate,licm,simple-loop-unswitch<nontrivial>)),default<O3>,function(gvn-hoist,adce)",
+        "btree": "function(sroa,separate-const-offset-from-gep,slsr),default<O3>,function(nary-reassociate)",
+        "util": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)",
+        "vdbeaux": "function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)"
+      }
+    },
+    "P54": {
+      "title": "分组聚合：排序打包、聚合算术、解释器访存",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(sroa,loop-distribute,loop-vectorize),default<O3>,function(load-store-vectorizer,vector-combine)",
+        "func": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)",
+        "util": "function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)",
+        "vdbe": "function(sroa,early-cse<memssa>,dse,bdce),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P55": {
+      "title": "控制代码体积：解释器、排序和缓存",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,sccp,adce),default<Os>,globaldce,mergefunc",
+        "vdbesort": "function(mem2reg,mergereturn,instsimplify),default<Os>,mergefunc,constmerge",
+        "pcache1": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce",
+        "pcache": "inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce"
+      }
+    },
+    "P56": {
+      "title": "冷热路径：排序展开、B 树冗余、缓存尾调用",
+      "group": "多模块组合",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,loop-unroll<O3;partial;runtime;full-unroll-max=8>),default<O3>,function(vector-combine)",
+        "btree": "function(mem2reg,gvn<no-load-pre>,mldst-motion<no-split-footer-bb>),default<O3>,function(sink)",
+        "pcache1": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)",
+        "pager": "function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)"
+      }
+    }
+  },
+  "explicit_passes": [
+    "adce",
+    "aggressive-instcombine",
+    "argpromotion",
+    "bdce",
+    "called-value-propagation",
+    "callsite-splitting",
+    "consthoist",
+    "constmerge",
+    "constraint-elimination",
+    "correlated-propagation",
+    "dce",
+    "deadargelim",
+    "div-rem-pairs",
+    "dse",
+    "early-cse",
+    "function-attrs",
+    "function-specialization",
+    "globaldce",
+    "globalopt",
+    "gvn",
+    "gvn-hoist",
+    "gvn-sink",
+    "hotcoldsplit",
+    "indvars",
+    "inferattrs",
+    "inline",
+    "instsimplify",
+    "ipsccp",
+    "jump-threading",
+    "lcssa",
+    "licm",
+    "load-store-vectorizer",
+    "loop-data-prefetch",
+    "loop-deletion",
+    "loop-distribute",
+    "loop-idiom",
+    "loop-instsimplify",
+    "loop-load-elim",
+    "loop-rotate",
+    "loop-simplify",
+    "loop-simplifycfg",
+    "loop-sink",
+    "loop-unroll",
+    "loop-vectorize",
+    "lower-expect",
+    "mem2reg",
+    "memcpyopt",
+    "mergefunc",
+    "mergeicmps",
+    "mergereturn",
+    "mldst-motion",
+    "module-inline",
+    "nary-reassociate",
+    "newgvn",
+    "partial-inliner",
+    "reassociate",
+    "rpo-function-attrs",
+    "scc-oz-module-inliner",
+    "sccp",
+    "separate-const-offset-from-gep",
+    "simple-loop-unswitch",
+    "simplifycfg",
+    "sink",
+    "slp-vectorizer",
+    "slsr",
+    "speculative-execution",
+    "sroa",
+    "tailcallelim",
+    "vector-combine"
+  ]
+}

@@ -1,0 +1,61 @@
+﻿编号,首批建议,名称,类别,基底,覆盖模块及执行顺序
+O2,,全库直接编译 O2,对照,O2,使用基底
+O3,,全库直接编译 O3,对照,O3,使用基底
+IR2,,十热点独立 IR 流程 IR2,对照,IR2,使用基底
+IR3,,十热点独立 IR 流程 IR3,对照,IR3,使用基底
+P01,,仅排序升至 O3,分模块优化级别,O2,vdbesort.c = O3
+P02,,仅 B 树升至 O3,分模块优化级别,O2,btree.c = O3
+P03,,仅解释器升至 O3,分模块优化级别,O2,vdbe.c = O3
+P04,是,排序、B 树和解释器升至 O3,分模块优化级别,O2,btree.c = O3 | vdbe.c = O3 | vdbesort.c = O3
+P05,是,十热点升至 O3，其他保留 O2,分模块优化级别,O2,btree.c = O3 | vdbe.c = O3 | vdbesort.c = O3 | pcache1.c = O3 | vdbeaux.c = O3 | util.c = O3 | vdbemem.c = O3 | func.c = O3 | pager.c = O3 | pcache.c = O3
+P06,,解释器改用 O2,分模块优化级别,O3,vdbe.c = O2
+P07,,解释器和辅助逻辑优先体积,分模块优化级别,O3,vdbe.c = Os | vdbeaux.c = Os
+P08,,排序和 B 树保留 O3，缓存层改用 Os,分模块优化级别,O3,pcache1.c = Os | pcache.c = Os | pager.c = Os
+P09,是,解释器分支范围传播,分支与控制流,IR3,"vdbe.c = function(mem2reg,sccp,correlated-propagation,constraint-elimination),default<O3>,function(adce)"
+P10,,B 树条件跳转与约束消除,分支与控制流,IR3,"btree.c = function(sroa,jump-threading,correlated-propagation),default<O3>,function(constraint-elimination)"
+P11,,排序比较分支合并,分支与控制流,IR3,"vdbesort.c = function(mem2reg,mergeicmps,simplifycfg<hoist-common-insts;sink-common-insts>),default<O3>,function(instsimplify)"
+P12,,解释器分发表与查找表,分支与控制流,IR3,"vdbe.c = function(mem2reg,simplifycfg<switch-to-lookup;switch-range-to-icmp>),default<O3>,function(speculative-execution)"
+P13,,绕开解释器查找表转换,分支与控制流,IR3,"vdbe.c = function(mem2reg,lower-expect,simplifycfg<no-switch-to-lookup;forward-switch-cond>),default<O3>,function(jump-threading,adce)"
+P14,,缓存热路径尾调用消除,分支与控制流,IR3,"pcache1.c = function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading) | pager.c = function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)"
+P15,,解释器调用点拆分,分支与控制流,IR3,"vdbe.c = function(sroa,callsite-splitting,correlated-propagation),default<O3>,function(bdce)"
+P16,,B 树冷热路径分离,分支与控制流,IR3,"btree.c = function(mem2reg,sccp,adce),default<O3>,hotcoldsplit,globaldce"
+P17,是,B 树基于 MemorySSA 的公共表达式消除,访存与冗余,IR3,"btree.c = function(sroa,early-cse<memssa>,mldst-motion),default<O3>,function(dse)"
+P18,,排序器新全局值编号,访存与冗余,IR3,"vdbesort.c = function(mem2reg,newgvn,adce),default<O3>,function(gvn-hoist)"
+P19,,页面缓存消除重复加载,访存与冗余,IR3,"pcache1.c = function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink) | pcache.c = function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)"
+P20,,序列化与内存复制简化,访存与冗余,IR3,"vdbeaux.c = function(sroa,memcpyopt,dse),default<O3>,function(mldst-motion,memcpyopt) | vdbemem.c = function(sroa,memcpyopt,dse),default<O3>,function(mldst-motion,memcpyopt)"
+P21,,排序公共运算上提和下沉,访存与冗余,IR3,"vdbesort.c = function(mem2reg,gvn-hoist,gvn-sink),default<O3>,function(dse)"
+P22,,B 树保留加载时机,访存与冗余,IR3,"btree.c = function(mem2reg,gvn<no-load-pre>,mldst-motion<no-split-footer-bb>),default<O3>,function(sink)"
+P23,,解释器内存冗余与死位消除,访存与冗余,IR3,"vdbe.c = function(sroa,early-cse<memssa>,dse,bdce),default<O3>,function(gvn-sink)"
+P24,,页管理和缓存新值编号,访存与冗余,IR3,"pager.c = function(sroa,newgvn,memcpyopt),default<O3>,function(adce) | pcache1.c = function(sroa,newgvn,memcpyopt),default<O3>,function(adce)"
+P25,,B 树内部函数参数提升,跨函数与内联,IR3,"btree.c = function(sroa),cgscc(function-attrs,argpromotion),deadargelim,default<O3>,globaldce"
+P26,是,排序器先行内联,跨函数与内联,IR3,"vdbesort.c = function(mem2reg),cgscc(inline),ipsccp,default<O3>,globaldce"
+P27,,解释器部分内联,跨函数与内联,IR3,"vdbe.c = function(sroa),partial-inliner,ipsccp,default<O3>,deadargelim"
+P28,,变量长度整数跨过程常量传播,跨函数与内联,IR3,"util.c = function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge | vdbeaux.c = function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge"
+P29,,缓存函数属性与提前内联,跨函数与内联,IR3,"pcache1.c = inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce | pcache.c = inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce"
+P30,,B 树模块内联与间接调用传播,跨函数与内联,IR3,"btree.c = function(mem2reg),called-value-propagation,module-inline,default<O3>,globalopt"
+P31,,聚合函数特化,跨函数与内联,IR3,"func.c = function(sroa),ipsccp,function-specialization,default<O3>,globaldce,constmerge | vdbemem.c = function(sroa),ipsccp,function-specialization,default<O3>,globaldce,constmerge"
+P32,,解释器控制内联体积,跨函数与内联,IR3,"vdbe.c = function(mem2reg),scc-oz-module-inliner,deadargelim,default<O3>,mergefunc | vdbeaux.c = function(mem2reg),scc-oz-module-inliner,deadargelim,default<O3>,mergefunc"
+P33,是,排序循环旋转和循环不变量外提,循环与向量化,IR3,"vdbesort.c = function(mem2reg,loop-simplify,loop-mssa(loop-rotate,licm)),default<O3>,function(loop-sink)"
+P34,,B 树归纳变量与循环删除,循环与向量化,IR3,"btree.c = function(mem2reg,loop-simplify,lcssa,loop(indvars,loop-deletion)),default<O3>,function(loop-load-elim)"
+P35,,排序循环分支外提,循环与向量化,IR3,"vdbesort.c = function(sroa,loop-mssa(loop-rotate,licm,simple-loop-unswitch<nontrivial>)),default<O3>,function(gvn-hoist,adce)"
+P36,,排序部分展开与余数循环,循环与向量化,IR3,"vdbesort.c = function(mem2reg,loop-unroll<O3;partial;runtime;full-unroll-max=8>),default<O3>,function(vector-combine)"
+P37,,B 树限制展开与循环内加载,循环与向量化,IR3,"btree.c = function(sroa,loop-unroll<O2;no-runtime;no-partial;full-unroll-max=4>),default<O3>,function(loop-load-elim)"
+P38,,排序访存向量化,循环与向量化,IR3,"vdbesort.c = function(sroa,loop-distribute,loop-vectorize),default<O3>,function(load-store-vectorizer,vector-combine)"
+P39,,缓存与页访问预取,循环与向量化,IR3,"pager.c = function(mem2reg,loop-mssa(loop-rotate,licm),loop-data-prefetch),default<O3>,function(slp-vectorizer) | pcache1.c = function(mem2reg,loop-mssa(loop-rotate,licm),loop-data-prefetch),default<O3>,function(slp-vectorizer)"
+P40,,解码循环惯用法与标量打包,循环与向量化,IR3,"util.c = function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink) | vdbeaux.c = function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)"
+P41,,变长整数位运算简化,整数、地址与代码布局,IR3,"util.c = function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify) | vdbeaux.c = function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)"
+P42,,B 树寻址偏移分解与强度削减,整数、地址与代码布局,IR3,"btree.c = function(sroa,separate-const-offset-from-gep,slsr),default<O3>,function(nary-reassociate)"
+P43,,排序索引表达式重排,整数、地址与代码布局,IR3,"vdbesort.c = function(mem2reg,reassociate,nary-reassociate,slsr),default<O3>,function(consthoist)"
+P44,,聚合算术与除余配对,整数、地址与代码布局,IR3,"func.c = function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce) | util.c = function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce)"
+P45,,解释器公共代码与常量提升,整数、地址与代码布局,IR3,"vdbe.c = function(mem2reg,simplifycfg<hoist-common-insts>,gvn-hoist),default<O3>,function(consthoist)"
+P46,,排序器压缩与合并函数,整数、地址与代码布局,IR3,"vdbesort.c = function(mem2reg,mergereturn,instsimplify),default<Os>,mergefunc,constmerge"
+P47,,B 树代码下沉与相似比较合并,整数、地址与代码布局,IR3,"btree.c = function(sroa,mergeicmps,sink),default<O3>,function(simplifycfg<sink-common-insts>,dce)"
+P48,,解释器精简控制流和重复函数,整数、地址与代码布局,IR3,"vdbe.c = function(sroa,sccp,adce),default<Os>,globaldce,mergefunc"
+P49,是,关联查询：B 树访存、解释器分支、缓存加载,多模块组合,IR3,"btree.c = function(sroa,early-cse<memssa>,mldst-motion),default<O3>,function(dse) | vdbe.c = function(mem2reg,sccp,correlated-propagation,constraint-elimination),default<O3>,function(adce) | pcache1.c = function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink) | pcache.c = function(sroa,gvn<pre;load-pre>,dse),default<O3>,function(gvn-sink)"
+P50,,排序与解释器联合内联,多模块组合,IR3,"vdbesort.c = function(mem2reg),cgscc(inline),ipsccp,default<O3>,globaldce | vdbe.c = function(sroa),partial-inliner,ipsccp,default<O3>,deadargelim"
+P51,是,排序比较、B 树约束和变长整数,多模块组合,IR3,"vdbesort.c = function(mem2reg,mergeicmps,simplifycfg<hoist-common-insts;sink-common-insts>),default<O3>,function(instsimplify) | btree.c = function(sroa,jump-threading,correlated-propagation),default<O3>,function(constraint-elimination) | util.c = function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify) | vdbeaux.c = function(mem2reg,aggressive-instcombine,bdce),default<O3>,function(instsimplify)"
+P52,,关联查询：B 树参数提升和页缓存,多模块组合,IR3,"btree.c = function(sroa),cgscc(function-attrs,argpromotion),deadargelim,default<O3>,globaldce | pager.c = function(sroa,newgvn,memcpyopt),default<O3>,function(adce) | pcache1.c = function(sroa,newgvn,memcpyopt),default<O3>,function(adce) | util.c = function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge | vdbeaux.c = function(mem2reg),ipsccp,globalopt,deadargelim,default<O3>,constmerge"
+P53,,循环与寻址：排序外提、B 树偏移、解码,多模块组合,IR3,"vdbesort.c = function(sroa,loop-mssa(loop-rotate,licm,simple-loop-unswitch<nontrivial>)),default<O3>,function(gvn-hoist,adce) | btree.c = function(sroa,separate-const-offset-from-gep,slsr),default<O3>,function(nary-reassociate) | util.c = function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink) | vdbeaux.c = function(sroa,loop(loop-idiom,loop-instsimplify,loop-simplifycfg)),default<O3>,function(slp-vectorizer,vector-combine,gvn-sink)"
+P54,,分组聚合：排序打包、聚合算术、解释器访存,多模块组合,IR3,"vdbesort.c = function(sroa,loop-distribute,loop-vectorize),default<O3>,function(load-store-vectorizer,vector-combine) | func.c = function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce) | util.c = function(mem2reg,reassociate,div-rem-pairs,aggressive-instcombine),default<O3>,function(bdce) | vdbe.c = function(sroa,early-cse<memssa>,dse,bdce),default<O3>,function(gvn-sink)"
+P55,,控制代码体积：解释器、排序和缓存,多模块组合,IR3,"vdbe.c = function(sroa,sccp,adce),default<Os>,globaldce,mergefunc | vdbesort.c = function(mem2reg,mergereturn,instsimplify),default<Os>,mergefunc,constmerge | pcache1.c = inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce | pcache.c = inferattrs,function(sroa),cgscc(function-attrs,inline),rpo-function-attrs,default<O3>,globaldce"
+P56,,冷热路径：排序展开、B 树冗余、缓存尾调用,多模块组合,IR3,"vdbesort.c = function(mem2reg,loop-unroll<O3;partial;runtime;full-unroll-max=8>),default<O3>,function(vector-combine) | btree.c = function(mem2reg,gvn<no-load-pre>,mldst-motion<no-split-footer-bb>),default<O3>,function(sink) | pcache1.c = function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading) | pager.c = function(sroa,tailcallelim,sccp),default<O3>,function(jump-threading)"

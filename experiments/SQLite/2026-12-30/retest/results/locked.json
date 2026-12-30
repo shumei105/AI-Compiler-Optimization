@@ -1,0 +1,127 @@
+{
+  "bundle": "com.example.sqlitebench94",
+  "tag": "d9a89f8da80c",
+  "db": "a6edec4373e0e29fd062d19b421de8f7e79615dffc4fae46f751049a275ae546",
+  "rows": 262144,
+  "sqlite": "3.50.4",
+  "plans": {
+    "O2": {
+      "title": "全库直接编译 O2",
+      "group": "对照",
+      "base": "O2",
+      "overrides": {}
+    },
+    "O3": {
+      "title": "全库直接编译 O3",
+      "group": "对照",
+      "base": "O3",
+      "overrides": {}
+    },
+    "P15": {
+      "title": "解释器调用点拆分",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,callsite-splitting,correlated-propagation),default<O3>,function(bdce)"
+      }
+    },
+    "P21": {
+      "title": "排序公共运算上提和下沉",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg,gvn-hoist,gvn-sink),default<O3>,function(dse)"
+      }
+    },
+    "P23": {
+      "title": "解释器内存冗余与死位消除",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "overrides": {
+        "vdbe": "function(sroa,early-cse<memssa>,dse,bdce),default<O3>,function(gvn-sink)"
+      }
+    },
+    "P26": {
+      "title": "排序器先行内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "overrides": {
+        "vdbesort": "function(mem2reg),cgscc(inline),ipsccp,default<O3>,globaldce"
+      }
+    }
+  },
+  "libs": {
+    "O2": {
+      "plan": "O2",
+      "title": "全库直接编译 O2",
+      "group": "对照",
+      "base": "O2",
+      "changed_vs_base": "",
+      "library": "libsql95_o2.so",
+      "bytes": "811456",
+      "text_bytes": "693604",
+      "sha256": "05166fcb47c1bd1d37397c7658d29ed7cf966bb6600b4a1a8182606ae7db3d0f",
+      "duplicate_control": ""
+    },
+    "O3": {
+      "plan": "O3",
+      "title": "全库直接编译 O3",
+      "group": "对照",
+      "base": "O3",
+      "changed_vs_base": "",
+      "library": "libsql95_o3.so",
+      "bytes": "856928",
+      "text_bytes": "739184",
+      "sha256": "845d5b084deff291e6c16b54b7826b45f080f8abea9a8c874a07249caa3b10cf",
+      "duplicate_control": ""
+    },
+    "P15": {
+      "plan": "P15",
+      "title": "解释器调用点拆分",
+      "group": "分支与控制流",
+      "base": "IR3",
+      "changed_vs_base": "vdbe",
+      "library": "libsql95_p15.so",
+      "bytes": "856288",
+      "text_bytes": "738048",
+      "sha256": "9520deb9336df4a6860f6fc80c6bdab339e2458f87556cd30a931f1b2e743bbd",
+      "duplicate_control": ""
+    },
+    "P21": {
+      "plan": "P21",
+      "title": "排序公共运算上提和下沉",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "changed_vs_base": "vdbesort",
+      "library": "libsql95_p21.so",
+      "bytes": "857408",
+      "text_bytes": "739176",
+      "sha256": "bbe3ef544c24249ef5ecf9d8556a9e9474d9aa15b51195a4724c5a41cad985b8",
+      "duplicate_control": ""
+    },
+    "P23": {
+      "plan": "P23",
+      "title": "解释器内存冗余与死位消除",
+      "group": "访存与冗余",
+      "base": "IR3",
+      "changed_vs_base": "vdbe",
+      "library": "libsql95_p23.so",
+      "bytes": "857312",
+      "text_bytes": "739072",
+      "sha256": "73f486288099f1cd6d290a71a79c8ae133997851ae8bad253bde5e1adb9f13d5",
+      "duplicate_control": ""
+    },
+    "P26": {
+      "plan": "P26",
+      "title": "排序器先行内联",
+      "group": "跨函数与内联",
+      "base": "IR3",
+      "changed_vs_base": "vdbesort",
+      "library": "libsql95_p26.so",
+      "bytes": "856448",
+      "text_bytes": "738208",
+      "sha256": "a751bc1d2c70045ed72c9aa00fe5ea5ef6cd4f69ed69b405b7afcf1854e88a73",
+      "duplicate_control": ""
+    }
+  }
+}

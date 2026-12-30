@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "rounds": 36,
+  "measurements": 216,
+  "worker_core": 216,
+  "worker_freq": 216,
+  "direct_worker_freq": 216,
+  "hdc_freq_in_window": 0,
+  "battery_temp": 216,
+  "thermal_level": 216,
+  "any_zone": 216,
+  "cpu_temp_in_window": 0
+}
